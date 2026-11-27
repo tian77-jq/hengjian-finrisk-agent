@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="finrisk-token" content="__FINRISK_TOKEN__">
+<title>联网资料检索 · 财报核验</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#18304f;background:#f3f6fb;line-height:1.6}*{box-sizing:border-box}body{margin:0}header,main{max-width:1100px;margin:auto;padding:22px}header{display:flex;justify-content:space-between;align-items:center}a{color:#245bb0;overflow-wrap:anywhere}h1{font-size:25px;margin:0}h2{font-size:20px}form,.card,.notice{background:white;border:1px solid #d8e1ef;border-radius:12px;padding:20px;margin:14px 0}label{display:block;font-weight:600;margin:10px 0}input,select,button{font:inherit;padding:10px;border:1px solid #acbcd0;border-radius:7px}input{width:100%}button{cursor:pointer;background:#285da2;color:white;margin:8px 8px 8px 0}button:disabled{opacity:.55;cursor:wait}.muted{color:#53657c;font-size:14px}.tag{display:inline-block;background:#fff1ce;color:#654c00;padding:2px 8px;border-radius:5px}.error{color:#9d2424}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fc;padding:15px;max-height:500px;overflow:auto}*:focus-visible{outline:3px solid #c76a00;outline-offset:3px}.row{display:flex;gap:18px;flex-wrap:wrap}.row>label{flex:1;min-width:180px}#request-status{white-space:pre-wrap}.card h3{margin:8px 0}.notice{border-left:4px solid #c69323}
+header.brandbar{display:flex;align-items:center;gap:12px;max-width:1100px;margin:auto;padding:12px 22px;border-bottom:1px solid #dbe6f2;background:linear-gradient(180deg,#fff,#f7fafe)}
+header.brandbar .bm{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(140deg,#0f2c4a,#1b4f80 60%,#2b6ea8);color:#fff;font-weight:700;font-size:16px;box-shadow:0 3px 10px rgba(15,44,74,.24);flex:none}
+header.brandbar .bt{display:flex;flex-direction:column;line-height:1.22}
+header.brandbar .bt strong{font-size:15px;letter-spacing:.1em;color:#0f2c4a}
+header.brandbar .bt em{font-style:normal;font-size:11.5px;color:#5b6b7f}
+header.brandbar .bs{margin-left:auto;font-size:12px;color:#1e5f9e;letter-spacing:.12em;white-space:nowrap}
+header.brandbar .bk{font-size:12.5px;color:#1e5f9e;text-decoration:none;border:1px solid #d8e1ef;border-radius:999px;padding:7px 13px;background:#fff;white-space:nowrap}
+header.brandbar .bk:hover{background:#eef4fb;border-color:#c3d8ec}
+.gate{background:#fff;border:1px solid #e2c98a;border-left:4px solid #c69323;border-radius:12px;padding:16px 20px;margin:14px 0}
+.gate-head{display:flex;align-items:center;gap:8px;color:#7a5600}
+.gate-dot{width:9px;height:9px;border-radius:50%;background:#c69323;flex:none}
+.gate p{margin:8px 0}
+.gate-how{margin-top:10px;padding-top:10px;border-top:1px dashed #e2c98a;color:#53657c;font-size:14px}
+.gate-how strong{color:#7a5600}
+.gate code{background:#f7f9fc;padding:1px 5px;border-radius:4px;font-size:13px}
+@media(max-width:900px){header.brandbar .bs{display:none}}
+</style>
+<script defer src="/static/websearch.js"></script>
+</head>
+<body><header class="brandbar"><span class="bm">衡</span><span class="bt"><strong>衡鉴</strong><em>联网资料检索</em></span><span class="bs">数字有来路，结论有边界。</span><a class="bk" href="/">返回核验工作台</a><a class="bk" href="/research">投研资料工作台</a><a class="bk" href="/trust">信任与边界</a></header><main>
+<div class="notice">通过 DeepSeek 官方 Search / Fetch 查找公开资料。搜索摘要和抓取正文均为<strong>待核对候选</strong>，不是已验证财务事实，不自动入知识库、不改事实、不参与计算或正式发布。仅发送你在这里提交的公开查询，不发送整份财报或聊天历史。</div>
+<div id="web-gate" class="gate" hidden role="status">
+  <div class="gate-head"><span class="gate-dot"></span><strong id="gate-title">联网检索当前关闭</strong></div>
+  <p id="gate-reason">本地知识库检索始终可用；联网检索默认关闭，所以点「明确发起一次搜索」不会发出外网请求。</p>
+  <div class="gate-how">
+    <strong>为什么会这样</strong>
+    <p>联网检索会真实出网、可能计费，而本系统观测不到费用；因此按纪律默认关闭，
+       必须由部署者显式开启后才生效。关闭时点搜索只返回 <code>disabled</code> 状态，
+       不重试、不回退到别的公司或期间，也不会把候选写成结论。</p>
+    <strong>如何开启（仅部署者，非页面操作）</strong>
+    <p>在启动服务的进程环境里设置 <code>FINRISK_WEBSEARCH_ENABLED=1</code>，并确保
+       DeepSeek 凭据可用（本机凭据来源）。开启后本页会显示「官方搜索：已启用」。
+       密钥不写在页面、代码或清单里；页面不提供开关按钮，避免误点产生费用。</p>
+  </div>
+</div>
+<p id="connection" role="status">正在读取检索配置…</p>
+<form id="search-form">
+<label for="query">搜索公开资料（最多 128 字符）</label>
+<input id="query" maxlength="128" required placeholder="例如：交通银行 2026 第三季度报告 site:bankcomm.com">
+<div class="row"><label for="task">关联任务<select id="task"><option value="">资料准备（未绑定任务）</option></select></label><label for="count">返回数量<select id="count"><option>3</option><option selected>5</option><option>10</option></select></label></div>
+<button id="search" type="submit">明确发起一次搜索</button><button id="history" type="button">查看当前任务检索记录（不联网）</button>
+<p class="muted">每次操作最多外发 1 次，无自动重试。搜索和抓取可能计费；失败与费用未知分别记录。搜索词、时间、候选 URL 和回执保存在当前工作区。</p>
+</form>
+<p id="request-status" role="status" aria-live="polite"></p>
+<section id="results" aria-label="搜索候选"></section>
+<section id="page" aria-label="抓取正文"></section>
+<details><summary>当前回执与追溯信息</summary><pre id="receipt"></pre></details>
+</main></body></html>

@@ -1,0 +1,22 @@
+[1] ----------------------------------------
+[1] 抛出 AttributeError: 'Workspace' object has no attribute 'fact_input'
+[1b] ----------------------------------------
+[1b] 抛出 AttributeError: 'Workspace' object has no attribute 'fact_input'
+[2] ----------------------------------------
+[2] 抛出 TypeError: Workspace.revise_fact() missing 1 required keyword-only argument: 'expected_version'
+[2b] ----------------------------------------
+[2b] 抛出 AttributeError: 'Workspace' object has no attribute 'fact_input'
+[3] ----------------------------------------
+[3] 第一次 accept 成功
+[3] 第二次 reject 也成功（不应如此顺畅）
+[3] 复核事件数=2
+[3] 最新决定=reject，claim 仍在 included？False
+[4] ----------------------------------------
+[4] 任务1 文档=DOC-3113880279ac810f
+[4] 任务2 文档=DOC-e21f006af8e96b43
+[5] ----------------------------------------
+[5] 抛出 AttributeError: 'Workspace' object has no attribute 'fact_input'
+[6] ----------------------------------------
+[6] 抛出 TypeError: Workspace.revise_fact() missing 1 required keyword-only argument: 'expected_version'
+[6b] ----------------------------------------
+[6b] 抛出 TypeError: Workspace.revise_fact() missing 1 required keyword-only argument: 'expected_version'

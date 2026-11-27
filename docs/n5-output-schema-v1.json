@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "N5 解释草稿输出",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task_id",
+    "explanation_items",
+    "global_gaps",
+    "global_cannot_conclude"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "n5-explain-schema-v1"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "explanation_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "item_id",
+          "phenomenon",
+          "kind",
+          "fact_refs",
+          "calc_refs",
+          "evidence_refs",
+          "candidate_refs",
+          "support_extent",
+          "possible_causes",
+          "hypotheses",
+          "insufficient",
+          "cannot_conclude",
+          "entity_id",
+          "period",
+          "unit_code",
+          "value_ref"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "narrative_bindings": {
+            "type": "object",
+            "required": [
+              "contract",
+              "mentions"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "contract": {
+                "const": "numeric-mentions-v2"
+              },
+              "mentions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "field",
+                    "ref_id"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "field": {
+                      "enum": [
+                        "phenomenon",
+                        "support_extent"
+                      ]
+                    },
+                    "literal": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "推荐写法：把你所指的是哪段原文**照抄**进来（包含该数值及其单位词的那几个字），字符偏移由服务端计算。只在同一字段出现多次时补 occurrence（0 起）。"
+                    },
+                    "occurrence": {
+                      "type": "integer",
+                      "description": "literal 在同一字段第几次出现（0 起）；literal 唯一时可省略。"
+                    },
+                    "start": {
+                      "type": "integer",
+                      "description": "兼容旧写法：字符起始偏移。给了 literal 时以 literal 为准。"
+                    },
+                    "end": {
+                      "type": "integer",
+                      "description": "兼容旧写法：字符结束偏移（不含）。"
+                    },
+                    "ref_id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "phenomenon": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "disclosure_fact",
+              "possible_cause",
+              "hypothesis",
+              "evidence_gap"
+            ]
+          },
+          "fact_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "calc_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidate_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "support_extent": {
+            "type": "string"
+          },
+          "possible_causes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hypotheses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "insufficient": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cannot_conclude": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "unit_code": {
+            "type": "string"
+          },
+          "value_ref": {
+            "description": "披露事实通过fact_refs引用；没有计算依据时必须null。计算结果才使用本条calc_refs中的真实计算ID和原值，不接受事实ID。",
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "calc_id": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "calc_id",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "global_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "global_cannot_conclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

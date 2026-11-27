@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="finrisk-token" content="__FINRISK_TOKEN__">
+<title>衡鉴 · 产品材料核对 · 先看条款，再谈收益</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .w-hero { padding: 28px 20px 18px; background:
+    radial-gradient(1200px 220px at 20% -40%, var(--accent-soft) 0%, transparent 70%), var(--panel);
+    border-bottom: 1px solid var(--line); }
+  .w-hero h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: .01em; }
+  .w-hero h1 em { font-style: normal; color: var(--accent); }
+  .w-hero p { margin: 0; color: var(--muted); max-width: 720px; }
+  .w-hero .w-lines { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .w-hero .w-lines a { font-size: 12px; }
+  .w-chip { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+    font-size: 12px; color: var(--muted); background: var(--bg); }
+  .w-wrap { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; gap: 16px;
+    padding: 16px 20px 40px; align-items: start; }
+  @media (max-width: 1000px) { .w-wrap { grid-template-columns: 1fr; } }
+  .w-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; }
+  .w-card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); margin: 0 0 10px; }
+  .w-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .w-grid .full { grid-column: 1 / -1; }
+  .w-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  @media (max-width: 620px) { .w-grid2 { grid-template-columns: 1fr; } }
+  label.w-f { display: block; font-size: 12px; color: var(--muted); }
+  label.w-f span { display: block; margin-bottom: 3px; }
+  .w-preview { margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    background: var(--bg); border: 1px dashed var(--line); font-family: var(--mono);
+    font-size: 12px; line-height: 1.7; max-height: 320px; overflow: auto;
+    white-space: pre-wrap; word-break: break-word; }
+  label.w-l { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  input.w-i, select.w-i { width: 100%; padding: 6px 8px; border: 1px solid var(--line);
+    border-radius: 6px; background: var(--panel); color: var(--text); font: inherit; font-size: 13px; }
+  .w-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button.w-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px;
+    padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer;
+    /* 同 evidence 页：改底色就要把字色也改回来，否则白底白字按钮直接看不见 */
+    color: var(--text); }
+  button.w-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.w-btn.ghost { background: transparent; }
+  .w-verdict { border-radius: 10px; padding: 12px 16px; border: 1px solid var(--line);
+    background: var(--bg); margin-bottom: 12px; }
+  .w-verdict .t { font-size: 16px; font-weight: 600; }
+  .w-verdict.passed { background: var(--ok-soft); border-color: #b7dfc4; }
+  .w-verdict.blocked { background: var(--danger-soft); border-color: #f3c2bd; }
+  .w-verdict.needs_info { background: var(--warn-soft); border-color: #f0d3a0; }
+  .w-finding { display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line);
+    font-size: 13px; }
+  .w-finding:last-child { border-bottom: 0; }
+  .w-lv { flex: none; width: 46px; font-family: var(--mono); font-size: 11px;
+    text-align: center; border-radius: 4px; padding: 1px 0; }
+  .w-lv.block { background: var(--danger-soft); color: var(--danger); }
+  .w-lv.warn { background: var(--warn-soft); color: var(--warn); }
+  .w-lv.info { background: var(--accent-soft); color: var(--accent); }
+  .w-code { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .w-empty { color: var(--muted); font-size: 13px; }
+  .w-bound { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; }
+  .w-chat { display: flex; flex-direction: column; gap: 10px; }
+  .w-msg { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .w-msg.me { background: var(--accent-soft); border-color: #c7dbfa; align-self: flex-end; }
+  .w-msg .meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .w-chat-row { display: flex; gap: 6px; margin-top: 10px; }
+  .w-chat-row input { flex: 1; }
+  .w-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">衡</span>
+    <span class="brand-text">
+      <strong>衡鉴</strong>
+      <span class="sub">产品材料核对 · 第三类业务</span>
+    </span>
+  </div>
+  <div class="badges" id="w-badges"></div>
+  <a href="/">财报核验</a>
+  <a href="/research">投研核对</a>
+  <a href="/evidence">资料速查</a>
+  <a href="/trust">信任与边界</a>
+  <button id="theme-toggle" type="button" title="切换深浅色主题" aria-label="切换深浅色主题"></button>
+</header>
+
+<div class="w-hero">
+  <h1>先看条款，再谈收益。<em>说不清的，就不说。</em></h1>
+  <p>把产品要素表放进来，它只做三件事：确认这份材料自己能不能对上自己、
+  这个人能不能承受这个风险、以及这次核对到底没覆盖什么。
+  它不会告诉你"这个产品好不好"——那不是核对能回答的问题。</p>
+  <div class="w-lines">
+    <span class="w-chip">身份校验：拒证券代码同形 / 占位发行人 / 哨兵日期</span>
+    <span class="w-chip">要素核对：费率 · 基准 · 开放频率 · 锁定期</span>
+    <span class="w-chip">适当性：C1–C5 对 R1–R5，缺字段不猜</span>
+    <span class="w-chip">不给购买建议</span>
+  </div>
+</div>
+
+<div class="w-wrap">
+  <div>
+    <section class="w-card">
+      <h2>产品要素</h2>
+      <div class="w-grid">
+        <div><label class="w-l" for="p-code">产品代码</label><input class="w-i" id="p-code"></div>
+        <div><label class="w-l" for="p-type">产品类型</label>
+          <select class="w-i" id="p-type"></select></div>
+        <div class="full"><label class="w-l" for="p-name">产品全称</label><input class="w-i" id="p-name"></div>
+        <div><label class="w-l" for="p-issuer">发行人</label><input class="w-i" id="p-issuer"></div>
+        <div><label class="w-l" for="p-rating">风险等级</label>
+          <select class="w-i" id="p-rating"></select></div>
+        <div><label class="w-l" for="p-date">成立日</label><input class="w-i" id="p-date" placeholder="YYYY-MM-DD"></div>
+        <div><label class="w-l" for="p-freq">开放频率</label>
+          <select class="w-i" id="p-freq"></select></div>
+        <div><label class="w-l" for="p-lock">锁定期（天）</label><input class="w-i" id="p-lock" type="number" min="0"></div>
+        <div><label class="w-l" for="p-mgmt">管理费 %</label><input class="w-i" id="p-mgmt" type="number" step="0.01"></div>
+        <div><label class="w-l" for="p-cust">托管费 %</label><input class="w-i" id="p-cust" type="number" step="0.01"></div>
+        <div><label class="w-l" for="p-sub">申购费 %</label><input class="w-i" id="p-sub" type="number" step="0.01"></div>
+        <div><label class="w-l" for="p-svc">销售服务费 %</label><input class="w-i" id="p-svc" type="number" step="0.01"></div>
+        <div class="full"><label class="w-l" for="p-bench">业绩比较基准</label><input class="w-i" id="p-bench"></div>
+      </div>
+    </section>
+
+    <section class="w-card" style="margin-top:14px">
+      <h2>投资者画像（缺项不会默认放行）</h2>
+      <div class="w-grid">
+        <div><label class="w-l" for="i-tol">承受能力</label>
+          <select class="w-i" id="i-tol"></select></div>
+        <div><label class="w-l" for="i-liq">流动性需求</label>
+          <select class="w-i" id="i-liq"></select></div>
+        <div><label class="w-l" for="i-hor">投资期限（年）</label><input class="w-i" id="i-hor" type="number" step="0.5"></div>
+        <div><label class="w-l" for="i-exp">投资经验（年）</label><input class="w-i" id="i-exp" type="number" step="0.5"></div>
+      </div>
+      <div class="w-actions">
+        <button class="w-btn primary" id="btn-review">开始核对</button>
+        <button class="w-btn" id="btn-sample">载入正常样例</button>
+        <button class="w-btn ghost" id="btn-broken">载入故障样例</button>
+        <button class="w-btn ghost" id="btn-clear-inv">清空投资者信息</button>
+      </div>
+      <p class="w-note" id="w-status">载入样例只是填表；点「开始核对」才会真正判定。</p>
+    </section>
+
+    <section class="w-card" style="margin-top:14px">
+      <h2>问问材料（多轮上下文）</h2>
+      <div class="w-chat" id="w-chat"></div>
+      <div class="w-chat-row">
+        <input class="w-i" id="w-chat-input" placeholder="例如：先看费率，再看锁定期">
+        <button class="w-btn" id="btn-chat">发送</button>
+      </div>
+      <p class="w-note" id="w-chat-note">会话只在内存，进程重启即失效；它记住你上一轮说的主体与指标，不会自己猜。</p>
+    </section>
+  </div>
+
+  <div>
+    <section class="w-card">
+      <h2>核对结论</h2>
+      <div id="w-verdict" class="w-verdict"><div class="t">还没有核对</div>
+        <div class="w-empty">左侧填要素、点「开始核对」。结论只有三种：能出、不能出、信息不足。</div></div>
+      <div id="w-findings"></div>
+    </section>
+
+    <section class="w-card" style="margin-top:14px">
+      <h2>适当性</h2>
+      <div id="w-suit" class="w-empty">尚未判定。</div>
+    </section>
+
+    <section class="w-card" style="margin-top:14px">
+      <h2>这次核对没覆盖什么</h2>
+      <ul id="w-boundary" class="w-bound"><li>边界说明会固定展示，不随结论变化。</li></ul>
+    </section>
+
+    <section class="w-card" style="margin-top:14px">
+      <h2>交付（草稿）</h2>
+      <p class="w-note" style="margin-top:0">交付是写操作：先预览，看到内容再点确认才会落盘。
+        结论被拦下、或没有签署人，都不会生成文件。</p>
+      <div class="w-grid2">
+        <label class="w-f"><span>确认人</span>
+          <input class="w-i" id="w-signer" maxlength="40" placeholder="例：王审核"></label>
+        <label class="w-f"><span>签署时间</span>
+          <input class="w-i" id="w-signed-at" maxlength="20" placeholder="2026-11-16T20:00:00"></label>
+      </div>
+      <div class="w-actions" style="margin-top:10px">
+        <button class="w-btn" id="btn-deliver-preview" type="button">预览草稿</button>
+        <button class="w-btn primary" id="btn-deliver" type="button" disabled>确认并生成</button>
+      </div>
+      <p class="w-note" id="w-deliver-note">还没有预览。正式交付需要人工逐条复核，当前为 0 条，因此只能出草稿。</p>
+      <pre id="w-deliver-preview" class="w-preview" hidden></pre>
+    </section>
+  </div>
+</div>
+
+<script src="/static/wealth.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="finrisk-token" content="__FINRISK_TOKEN__">
+<title>衡鉴 · 资料速查 · 查得到的标出处，查不到的就说没查到</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .e-hero { padding: 28px 20px 18px; background:
+    radial-gradient(1200px 220px at 15% -40%, var(--accent-soft) 0%, transparent 70%), var(--panel);
+    border-bottom: 1px solid var(--line); }
+  .e-hero h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: .01em; }
+  .e-hero h1 em { font-style: normal; color: var(--accent); }
+  .e-hero p { margin: 0; color: var(--muted); max-width: 760px; }
+  .e-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .e-chip { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+    font-size: 12px; color: var(--muted); background: var(--bg); }
+  .e-chip.on { color: var(--ok); border-color: #b7dfc4; background: var(--ok-soft); }
+  .e-chip.off { color: var(--warn); border-color: #f0d3a0; background: var(--warn-soft); }
+  .e-wrap { display: grid; grid-template-columns: minmax(320px, 380px) 1fr; gap: 16px;
+    padding: 16px 20px 40px; align-items: start; }
+  @media (max-width: 980px) { .e-wrap { grid-template-columns: 1fr; } }
+  .e-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; }
+  .e-card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); margin: 0 0 10px; }
+  .e-row { display: flex; gap: 8px; align-items: center; }
+  input.e-i { width: 100%; padding: 8px 10px; border: 1px solid var(--line);
+    border-radius: 7px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; }
+  button.e-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px;
+    padding: 8px 13px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
+    /* 全局 button 是白字；这里把底色改成面板色，就必须同时把字色改回来，
+       否则次要按钮会变成白底白字——按钮"消失"，用户以为没有这个功能。 */
+    color: var(--text); }
+  button.e-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.e-btn:disabled { opacity: .55; cursor: progress; }
+  .e-opt { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0;
+    border-top: 1px dashed var(--line); font-size: 13px; }
+  .e-opt:first-of-type { border-top: 0; }
+  .e-opt input { margin: 3px 0 0; }
+  .e-opt .t { font-weight: 600; }
+  .e-opt .d { color: var(--muted); font-size: 12px; }
+  .e-src { border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px;
+    margin-bottom: 12px; background: var(--bg); }
+  .e-src-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+    margin-bottom: 8px; }
+  .e-src-head .name { font-weight: 600; font-size: 14px; }
+  .e-tag { font-family: var(--mono); font-size: 11px; border-radius: 4px; padding: 1px 6px;
+    border: 1px solid var(--line); color: var(--muted); }
+  .e-tag.ok { color: var(--ok); border-color: #b7dfc4; background: var(--ok-soft); }
+  .e-tag.bad { color: var(--danger); border-color: #f3c2bd; background: var(--danger-soft); }
+  .e-tag.warn { color: var(--warn); border-color: #f0d3a0; background: var(--warn-soft); }
+  .e-hit { padding: 9px 0; border-top: 1px dashed var(--line); font-size: 13px; }
+  .e-hit:first-of-type { border-top: 0; }
+  .e-hit .h { font-weight: 600; }
+  .e-hit .m { font-family: var(--mono); font-size: 11px; color: var(--muted);
+    margin: 2px 0 4px; word-break: break-all; }
+  .e-hit .s { color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .e-hit a { color: var(--accent); }
+  .e-empty { color: var(--muted); font-size: 13px; }
+  .e-bound { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .e-note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.65; }
+  .e-wait { color: var(--accent); font-size: 12px; }
+  /* 回答区：引用号与"未拆列"的原始行要一眼看出不是结论 */
+  .e-ans-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    margin-bottom: 10px; }
+  .e-claim { padding: 10px 0; border-top: 1px dashed var(--line); font-size: 13px;
+    line-height: 1.75; }
+  .e-claim:first-of-type { border-top: 0; }
+  .e-cite { display: inline-block; font-family: var(--mono); font-size: 11px;
+    padding: 0 5px; margin-left: 4px; border-radius: 4px; vertical-align: 1px;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid transparent; }
+  .e-verb { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px;
+    background: var(--bg); border: 1px dashed var(--line); font-family: var(--mono);
+    font-size: 12px; line-height: 1.8; color: var(--text); white-space: pre-wrap;
+    word-break: break-all; }
+  .e-verb .cap { font-family: inherit; color: var(--muted); display: block;
+    margin-bottom: 6px; }
+  .e-gaps { margin: 12px 0 0; padding-left: 18px; color: var(--warn); font-size: 12px;
+    line-height: 1.75; }
+  .e-cites { margin: 12px 0 0; padding: 0; list-style: none; }
+  .e-cites li { font-size: 12px; color: var(--muted); padding: 4px 0;
+    border-top: 1px dashed var(--line); word-break: break-all; }
+  .e-audit { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .e-audit b { color: var(--ok); font-weight: 600; }
+  .e-audit b.bad { color: var(--danger); }
+  .e-boundary { margin-top: 12px; padding: 10px 12px; border-radius: 8px;
+    background: var(--warn-soft); color: var(--text); font-size: 12px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">衡</span>
+    <span class="brand-text">
+      <strong>衡鉴</strong>
+      <span class="sub">资料速查 · 共用能力</span>
+    </span>
+  </div>
+  <div class="badges" id="e-badges"></div>
+  <a href="/">财报核验</a>
+  <a href="/research">投研核对</a>
+  <a href="/wealth">产品核对</a>
+  <a href="/web-search">取证页（落库）</a>
+  <a href="/trust">信任与边界</a>
+  <button id="theme-toggle" type="button" title="切换深浅色主题" aria-label="切换深浅色主题"></button>
+</header>
+
+<div class="e-hero">
+  <h1>查得到的，标出处。<em>查不到的，就说没查到。</em></h1>
+  <p>两条通道分开报状态：本地知识库（已发布的报告索引，不联网）和公开网页
+  （会真的出网）。返回的都是<b>候选</b>——本地命中能定位到文档与页，网页命中只证明链接可达。
+  它不是"已核实的证据"，也不能直接当结论用。</p>
+  <div class="e-chips" id="e-chips"></div>
+</div>
+
+<div class="e-wrap">
+  <div>
+    <section class="e-card">
+      <h2>查什么</h2>
+      <div class="e-row">
+        <input class="e-i" id="e-query" placeholder="例如：营业收入 同比" maxlength="200">
+        <button class="e-btn primary" id="e-go">检索</button>
+      </div>
+      <div style="margin-top:10px">
+        <div class="e-opt">
+          <input type="checkbox" id="e-local" checked disabled>
+          <div><div class="t">本地知识库</div>
+            <div class="d" id="e-local-desc">已发布的报告索引，按词法检索，不联网</div></div>
+        </div>
+        <div class="e-opt">
+          <input type="checkbox" id="e-web">
+          <div><div class="t">公开网页</div>
+            <div class="d" id="e-web-desc">会真实出网、产生费用（费用本系统观测不到）；结果只是候选</div></div>
+        </div>
+        <div class="e-opt">
+          <input type="checkbox" id="e-bothout">
+          <div><div class="t">显示过程证据</div>
+            <div class="d">命令、返回码、耗时、索引哈希；不给"看起来跑过"留空间</div></div>
+        </div>
+      </div>
+      <p class="e-note" id="e-status">正在读取通道状态…</p>
+    </section>
+
+    <section class="e-card" style="margin-top:14px">
+      <h2>直接问一句</h2>
+      <div class="e-row">
+        <input class="e-i" id="e-question" maxlength="500"
+               placeholder="例如：交通银行 2026 年半年度营业收入是多少">
+        <button class="e-btn primary" id="e-ask">回答</button>
+      </div>
+      <div class="e-row" style="margin-top:8px">
+        <input class="e-i" id="e-entity" maxlength="60"
+               placeholder="主体（可留空；填了就要求片段里真出现它）">
+      </div>
+      <p class="e-note">回答只搬原文：每个数字都要能翻回被引用的片段；翻不回的整段作废。
+        表格里列间没有分隔符的行会原样照录并标「未拆」，不替你拆列。</p>
+      <p class="e-note" id="e-ask-status"></p>
+    </section>
+
+    <section class="e-card" style="margin-top:14px">
+      <h2>这次检索证明了什么</h2>
+      <ul class="e-bound">
+        <li>命中的原文片段确实存在于该索引的该页（本地通道）。</li>
+        <li>网页链接当时可达（外网通道），站点与披露日期原样带回。</li>
+        <li>哪条通道跑失败、为什么失败，都能看到原因。</li>
+      </ul>
+      <h2 style="margin-top:14px">没证明什么</h2>
+      <ul class="e-bound">
+        <li>片段是否支持你的结论——语义支持一律<b>未复核</b>。</li>
+        <li>数字对不对——核对要回主流程逐项绑定，不靠检索。</li>
+        <li>本地命中未回溯源 PDF 校验字节身份，所以只能算候选。</li>
+      </ul>
+    </section>
+  </div>
+
+  <div>
+    <section class="e-card">
+      <h2>结果</h2>
+      <div id="e-result" class="e-empty">还没有检索。输入检索词，按你要不要出网勾选通道。</div>
+    </section>
+
+    <section class="e-card" style="margin-top:14px">
+      <h2>回答（带引用）</h2>
+      <div id="e-answer" class="e-empty">还没有提问。左边「直接问一句」会先检索、再只搬原文作答。</div>
+    </section>
+
+    <section class="e-card" style="margin-top:14px">
+      <h2>多轮回答质量（规则判定）</h2>
+      <p class="e-note" style="margin-top:0">按已登记场景真跑一遍：继承主体、换成别的主体、
+        该澄清、空输入、用户自带数字、换业务线。判的是引用与边界，不是语气好不好。</p>
+      <button class="e-btn" id="e-quality">跑一轮</button>
+      <div id="e-quality-out" class="e-note"></div>
+    </section>
+  </div>
+</div>
+
+<script src="/static/evidence.js"></script>
+</body>
+</html>

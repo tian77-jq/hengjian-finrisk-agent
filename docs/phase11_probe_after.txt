@@ -1,0 +1,21 @@
+[1] ----------------------------------------
+[1] 被拒绝 → FactNotUsable: 事实 FCT-fd3a1989d8469b44 不可用于计算：confirmation=unconfirmed
+[1b] ----------------------------------------
+[1b] 被拒绝 → InvalidInput: 角色 ocf 的输入必须是 FactRef 或 CalcRef，收到 tuple；服务入口不接受调用方自造的 CalcInput
+[2] ----------------------------------------
+[2] 事实改版后：review_state=stale，仍在 included？False
+[2b] ----------------------------------------
+[2b] A.invalidated=True B.invalidated=True
+[3] ----------------------------------------
+[3] 两条事件 seq=[1, 2] decisions=['accept', 'reject']；最新=reject；仍在 included？False
+[3] 事件 ID 不同？True
+[4] ----------------------------------------
+[4] 任务1=DOC-3113880279ac810f 任务2=DOC-e21f006af8e96b43 互不相同=True
+[4] 任务1 重复导入复用同一文档=True variant=1
+[5] ----------------------------------------
+[5] ocf: value=212631 unit=CNY_MM currency=CNY entity=ENT-ISS-SSE:601328::consolidated period=2026-01-01~2026-09-30 type=duration_ytd source=212631CNY_MM
+[5] profit: value=74262 unit=CNY_MM currency=CNY entity=ENT-ISS-SSE:601328::consolidated period=2026-01-01~2026-09-30 type=duration_ytd source=74262CNY_MM
+[6] ----------------------------------------
+[6] 两个不同请求同内容：patch A=PAT-8461e4490d2cd2f0 B=PAT-af290c48c242481d 不同=True
+[6b] ----------------------------------------
+[6b] 旧视图再改被拒绝 → 任务 TSK-1dd7d306ee6cfbab 期望版本 5，当前 6

@@ -1,0 +1,38 @@
+# 本地编排：一条命令起来，可复现地跑同一份源码。
+#
+# 端口只绑 127.0.0.1：工作台的 origin 白名单只认回环，绑 0.0.0.0 会让所有请求
+# 被 403 拒绝（不是配置错误，是防"任意网页顺手改状态"的设计）。
+services:
+  workbench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: finrisk-workbench:local
+    container_name: finrisk-workbench
+    environment:
+      FINRISK_MODEL_MODE: "off"
+      FINRISK_INTENT_LAYER: "off"
+    # 刻意不发布端口：产品层拒绝非回环监听（web/__main__ 有硬门禁），
+    # 容器内 127.0.0.1 接不到 docker 的转发流量。映射了也用不了，
+    # 留着只会让人以为"部署成功、页面打不开"。
+    # 需要页面时走宿主直跑：python -m finrisk.cli serve --db ... --out ...
+    volumes:
+      - finrisk-data:/data
+    # 只读根文件系统 + 仅 /data 与 /tmp 可写：容器被拿下也改不了程序本身。
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;o=urllib.request.build_opener(urllib.request.ProxyHandler({}));r=o.open('http://127.0.0.1:8765/healthz',timeout=4);sys.exit(0 if r.status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  finrisk-data:

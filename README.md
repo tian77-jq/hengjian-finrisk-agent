@@ -10,9 +10,23 @@
 ## 结构
 
 ```
-agent/   可运行 Agent（抽取、核对、引用装配）
-docs/    设计说明与验收记录
+src/finrisk/   可运行 Agent（抽取、核对、引用装配、口径校验、接管恢复）
+tests/         单元 / 集成 / 端到端测试（160 个测试文件）
+tools/         诊断与运维脚本（triage、绑定诊断、凭据配置）
+docs/          设计说明与阶段性验收记录
 ```
+
+## 快速开始
+
+```bash
+python -m pip install -e .
+python -m pytest -q          # 本地全量回归
+python -m finrisk --help     # 命令行入口
+```
+
+需要 Python 3.11+。依赖见 `pyproject.toml` 与 `requirements.lock`。
+容器方式：`docker compose up -d`（只读根文件系统、no-new-privileges、cap_drop ALL）。
+
 
 ## 两个关键决定
 

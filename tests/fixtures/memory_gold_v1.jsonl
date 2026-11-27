@@ -1,0 +1,12 @@
+{"id": "M-01", "query": "营收多少", "task_id": "T1", "expect": "T1-REV", "split": "alias", "note": "简称→全称"}
+{"id": "M-02", "query": "归母净利", "task_id": "T1", "expect": "T1-NP", "split": "alias", "note": "简称→全称，且与净利润区分"}
+{"id": "M-03", "query": "不良率", "task_id": "T1", "expect": "T1-NPL", "split": "alias", "note": "简称→全称"}
+{"id": "M-04", "query": "拨备覆盖情况", "task_id": "T1", "expect": "T1-COVER", "split": "alias", "note": "截断式简称"}
+{"id": "M-05", "query": "净息差", "task_id": "T1", "expect": "T1-NIM", "split": "exact", "note": "原词命中"}
+{"id": "M-06", "query": "经营活动现金流", "task_id": "T1", "expect": "T1-OCF", "split": "alias", "note": "简称→全称"}
+{"id": "M-07", "query": "每股收益", "task_id": "T2", "expect": "T2-EPS", "split": "alias", "note": "简称→基本每股收益"}
+{"id": "M-08", "query": "招行的收入", "task_id": "T2", "expect": "T2-REV", "split": "alias", "note": "主体+简称"}
+{"id": "M-09", "query": "合并报表口径", "task_id": "T3", "expect": "T3-POLICY", "split": "exact", "note": "政策条目"}
+{"id": "M-10", "query": "金额单位", "task_id": "T3", "expect": "G-UNIT", "split": "global", "note": "全局条目对任意任务可见"}
+{"id": "M-11", "query": "收入", "task_id": "T1", "expect": "T1-REV", "split": "isolation", "note": "同名指标跨任务不得串味"}
+{"id": "M-12", "query": "报告期末", "task_id": "T2", "expect": "G-PERIOD", "split": "global", "note": "全局期间口径"}

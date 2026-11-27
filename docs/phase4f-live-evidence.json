@@ -1,0 +1,620 @@
+{
+  "probes": [
+    {
+      "role": "deepseek",
+      "provider": "deepseek/direct",
+      "configured_model": "deepseek-flash",
+      "credential_source": "windows",
+      "source_hash": "c7d014f72d127f90d064a21d3e35eca169258e8aee8eadbaf62e465205076998",
+      "started_at": "2026-11-07T20:41:07.164210",
+      "automatic_retries": 0,
+      "credential_available": true,
+      "preflight_blockers": [],
+      "status": "ok",
+      "dispatch_attempts": 1,
+      "test_double": false,
+      "http_error_code": null,
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 5,
+        "total_tokens": 45
+      },
+      "cost": {
+        "currency": "CNY",
+        "cost_basis": "unobserved",
+        "cost_estimate": null,
+        "cost_provider": null,
+        "cost_unobserved": true
+      },
+      "finished_at": "2026-11-07T20:41:07.946476"
+    },
+    {
+      "role": "hy4",
+      "provider": "hy4/tokenhub",
+      "configured_model": "hy4",
+      "credential_source": "windows",
+      "source_hash": "c7d014f72d127f90d064a21d3e35eca169258e8aee8eadbaf62e465205076998",
+      "started_at": "2026-11-07T20:41:43.424623",
+      "automatic_retries": 0,
+      "credential_available": true,
+      "preflight_blockers": [],
+      "status": "ok",
+      "dispatch_attempts": 1,
+      "test_double": false,
+      "http_error_code": null,
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 6,
+        "total_tokens": 41
+      },
+      "cost": {
+        "currency": "CNY",
+        "cost_basis": "price_estimate",
+        "cost_estimate": 0.000318,
+        "cost_provider": null,
+        "cost_unobserved": false
+      },
+      "finished_at": "2026-11-07T20:41:47.257615"
+    },
+    {
+      "role": "jev",
+      "provider": "typesafe/jev",
+      "configured_model": "jev-1.14.0",
+      "credential_source": "windows",
+      "source_hash": "c7d014f72d127f90d064a21d3e35eca169258e8aee8eadbaf62e465205076998",
+      "started_at": "2026-11-07T20:41:25.201938",
+      "automatic_retries": 0,
+      "credential_available": true,
+      "preflight_blockers": [],
+      "status": "ok",
+      "dispatch_attempts": 1,
+      "test_double": false,
+      "http_error_code": null,
+      "usage": {
+        "input_tokens": 341,
+        "output_tokens": 23
+      },
+      "cost": {
+        "currency": "USD",
+        "cost_basis": "price_estimate",
+        "cost_estimate": 1.432e-05,
+        "cost_provider": null,
+        "cost_unobserved": false
+      },
+      "finished_at": "2026-11-07T20:41:27.804550"
+    }
+  ],
+  "f5_trials": [
+    {
+      "source_hash": "c7d014f72d127f90d064a21d3e35eca169258e8aee8eadbaf62e465205076998",
+      "started_at": "2026-11-07T20:47:05.917539",
+      "task_id": "TSK-d6593a17afa8e4eb",
+      "automatic_retries": 0,
+      "before": {
+        "fact": 11,
+        "calculation": 6,
+        "review": 0,
+        "report_snapshot": 2
+      },
+      "after": {
+        "fact": 11,
+        "calculation": 6,
+        "review": 0,
+        "report_snapshot": 2
+      },
+      "status": "failed",
+      "draft_id": "EXD-181966b5e856daa1",
+      "display_kind": "模型未配置（未发起调用）",
+      "checks": {
+        "structure": {
+          "status": "not_run"
+        },
+        "numeric": {
+          "status": "not_run"
+        },
+        "semantic_support": {
+          "status": "unreviewed",
+          "note": "引用可定位与数值一致不等于语义支持；待人工/AI 审阅"
+        },
+        "human_decision": {
+          "status": "pending"
+        }
+      },
+      "failure": {
+        "status": "unavailable",
+        "error": "真实模型调用未执行：前置条件未满足",
+        "missing": [
+          "auth_header_missing",
+          "response_mapping_missing"
+        ],
+        "test_double": false
+      },
+      "item_count": 0,
+      "call": {
+        "request_id": "REQ-216bc77310cfd3d8",
+        "called_at": "2026-11-07T12:47:06+00:00",
+        "model_identity": "deepseek/direct/deepseek-flash",
+        "status": "unavailable",
+        "latency_ms": 0,
+        "usage": null,
+        "prompt_version": "n5-explain-v1",
+        "schema_version": "n5-explain-schema-v1",
+        "payload_hash": "12ade6c71b791a016416e5f1bc440a6cc3ba1d80c987f99452a1da6481b968e4",
+        "mode": "real",
+        "test_double": false,
+        "error": "真实模型调用未执行：前置条件未满足",
+        "missing": [
+          "auth_header_missing",
+          "response_mapping_missing"
+        ],
+        "budget": {
+          "total_calls": 3,
+          "task_calls": {
+            "PROBE-deepseek-20261107T204107129199": 1,
+            "PROBE-jev-20261107T204125170871": 1,
+            "PROBE-hy4-20261107T204143395525": 1
+          },
+          "calls_by_role": {
+            "deepseek": 1,
+            "jev": 1,
+            "hy4": 1
+          },
+          "spent_by_currency": {},
+          "estimated_spent_by_currency": {
+            "USD": 1.432e-05,
+            "CNY": 0.000318
+          },
+          "reserved_by_currency": {
+            "CNY": 0.0,
+            "USD": 0.0
+          },
+          "reserved_calls": 0,
+          "by_role": {
+            "jev": {
+              "USD": 1.432e-05
+            },
+            "hy4": {
+              "CNY": 0.000318
+            }
+          },
+          "settled_count": 4,
+          "legacy_unallocated": false,
+          "legacy_role_calls_unknown": false,
+          "cost_unobserved_calls": 1,
+          "ledger_persistent": true
+        }
+      },
+      "model_identity": "deepseek/direct/deepseek-flash",
+      "finished_at": "2026-11-07T20:47:06.031451"
+    },
+    {
+      "source_hash": "c7d014f72d127f90d064a21d3e35eca169258e8aee8eadbaf62e465205076998",
+      "started_at": "2026-11-07T20:47:56.673878",
+      "task_id": "TSK-d6593a17afa8e4eb",
+      "automatic_retries": 0,
+      "before": {
+        "fact": 11,
+        "calculation": 6,
+        "review": 0,
+        "report_snapshot": 2
+      },
+      "after": {
+        "fact": 11,
+        "calculation": 6,
+        "review": 0,
+        "report_snapshot": 2
+      },
+      "status": "failed",
+      "draft_id": "EXD-93cb23fca3fe6fc9",
+      "display_kind": "调用失败或尚未生成",
+      "checks": {
+        "structure": {
+          "status": "not_run"
+        },
+        "numeric": {
+          "status": "not_run"
+        },
+        "semantic_support": {
+          "status": "unreviewed",
+          "note": "引用可定位与数值一致不等于语义支持；待人工/AI 审阅"
+        },
+        "human_decision": {
+          "status": "pending"
+        }
+      },
+      "failure": {
+        "status": "invalid_format",
+        "error": "finish_reason='length'（非正常结束），不判成功",
+        "missing": [],
+        "test_double": false
+      },
+      "item_count": 0,
+      "call": {
+        "request_id": "REQ-3173807414cf66b5",
+        "called_at": "2026-11-07T12:48:07+00:00",
+        "model_identity": "deepseek/direct/deepseek-flash",
+        "status": "invalid_format",
+        "latency_ms": 11216,
+        "usage": null,
+        "prompt_version": "n5-explain-v1",
+        "schema_version": "n5-explain-schema-v1",
+        "payload_hash": "12ade6c71b791a016416e5f1bc440a6cc3ba1d80c987f99452a1da6481b968e4",
+        "mode": "real",
+        "test_double": false,
+        "error": "finish_reason='length'（非正常结束），不判成功",
+        "missing": [],
+        "budget": {
+          "total_calls": 4,
+          "task_calls": {
+            "PROBE-deepseek-20261107T204107129199": 1,
+            "PROBE-jev-20261107T204125170871": 1,
+            "PROBE-hy4-20261107T204143395525": 1,
+            "TSK-d6593a17afa8e4eb": 1
+          },
+          "calls_by_role": {
+            "deepseek": 2,
+            "jev": 1,
+            "hy4": 1
+          },
+          "spent_by_currency": {},
+          "estimated_spent_by_currency": {
+            "USD": 1.432e-05,
+            "CNY": 0.000318
+          },
+          "reserved_by_currency": {
+            "CNY": 0.0,
+            "USD": 0.0
+          },
+          "reserved_calls": 0,
+          "by_role": {
+            "jev": {
+              "USD": 1.432e-05
+            },
+            "hy4": {
+              "CNY": 0.000318
+            }
+          },
+          "settled_count": 5,
+          "legacy_unallocated": false,
+          "legacy_role_calls_unknown": false,
+          "cost_unobserved_calls": 2,
+          "ledger_persistent": true
+        }
+      },
+      "model_identity": "deepseek/direct/deepseek-flash",
+      "finished_at": "2026-11-07T20:48:07.995884"
+    },
+    {
+      "source_hash": "2538bc65858f06f8708c5a4cafef70553a09384b352877a46fdfe7ce5e18b4af",
+      "started_at": "2026-11-07T20:50:12.579325",
+      "task_id": "TSK-d6593a17afa8e4eb",
+      "automatic_retries": 0,
+      "before": {
+        "fact": 11,
+        "calculation": 6,
+        "review": 0,
+        "report_snapshot": 2
+      },
+      "after": {
+        "fact": 11,
+        "calculation": 6,
+        "review": 0,
+        "report_snapshot": 2
+      },
+      "status": "failed",
+      "draft_id": "EXD-bd085c8e11feff31",
+      "display_kind": "调用失败或尚未生成",
+      "checks": {
+        "structure": {
+          "status": "failed",
+          "detail": {
+            "json_parseable": true,
+            "top_level_object": true,
+            "schema_shape_valid": false,
+            "no_forbidden_decision_keys": true,
+            "schema_version_match": true,
+            "task_id_match": true,
+            "required_top_keys": false,
+            "items_nonempty": true,
+            "item_fields_complete": false,
+            "all_refs_exist": true,
+            "kind_enum_valid": false,
+            "disclosure_fact_has_evidence": true,
+            "subject_period_unit_match": false,
+            "reference_scope_binding_valid": false,
+            "numeric_refs_match_tool_results": true,
+            "no_unsourced_numbers": true
+          }
+        },
+        "numeric": {
+          "status": "passed",
+          "detail": {
+            "unsourced_numbers": []
+          }
+        },
+        "semantic_support": {
+          "status": "unreviewed",
+          "note": "引用可定位与数值一致不等于语义支持；待人工/AI 审阅"
+        },
+        "human_decision": {
+          "status": "pending"
+        }
+      },
+      "failure": {
+        "status": "invalid_model_output",
+        "error": "模型输出未通过契约校验",
+        "errors": [
+          "$.global_gaps: 缺必填字段",
+          "$.global_cannot_conclude: 缺必填字段",
+          "$.notes: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].kind: 缺必填字段",
+          "$.explanation_items[0].fact_refs: 缺必填字段",
+          "$.explanation_items[0].calc_refs: 缺必填字段",
+          "$.explanation_items[0].evidence_refs: 缺必填字段",
+          "$.explanation_items[0].candidate_refs: 缺必填字段",
+          "$.explanation_items[0].support_extent: 缺必填字段",
+          "$.explanation_items[0].insufficient: 缺必填字段",
+          "$.explanation_items[0].cannot_conclude: 缺必填字段",
+          "$.explanation_items[0].entity_id: 缺必填字段",
+          "$.explanation_items[0].period: 缺必填字段",
+          "$.explanation_items[0].unit_code: 缺必填字段",
+          "$.explanation_items[0].value_ref: 缺必填字段",
+          "$.explanation_items[0].metric_code: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].subject: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].deterministic_anchors: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].disclosure_facts: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].supporting_context: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].evidence_support_boundary: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].evidence_gaps: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].conclusion_boundary: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].referenced_ids: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].draft_status: 不允许的额外字段（additionalProperties=false）",
+          "$.explanation_items[0].phenomenon: 类型应为 ['string']，实际为 dict",
+          "$.explanation_items[0].possible_causes[0]: 类型应为 ['string']，实际为 dict",
+          "$.explanation_items[0].possible_causes[1]: 类型应为 ['string']，实际为 dict",
+          "$.explanation_items[0].hypotheses[0]: 类型应为 ['string']，实际为 dict",
+          "缺顶层字段：['global_cannot_conclude', 'global_gaps']",
+          "解释项缺必填字段",
+          "非法 kind：['None']",
+          "主体/期间/单位与输入不符：['entity_id:None', 'period:None', 'unit_code:None']",
+          "口径碎片拼接（未绑定到同一引用对象）：['EXP-OCF-VS-PROFIT-001: 未引用任何带口径的事实或计算']"
+        ]
+      },
+      "item_count": 0,
+      "call": {
+        "request_id": "REQ-d4a16c8cef2e0095",
+        "called_at": "2026-11-07T12:50:25+00:00",
+        "model_identity": "deepseek/direct/deepseek-flash",
+        "status": "ok",
+        "latency_ms": 12514,
+        "usage": {
+          "prompt_tokens": 8184,
+          "completion_tokens": 2507,
+          "total_tokens": 10691,
+          "prompt_tokens_details": {
+            "cached_tokens": 896
+          },
+          "prompt_cache_hit_tokens": 896,
+          "prompt_cache_miss_tokens": 7288
+        },
+        "prompt_version": "n5-explain-v1",
+        "schema_version": "n5-explain-schema-v1",
+        "payload_hash": "e9c78cd135d065b6005d55b1db8beb4407251b6f7c67d95977e33ca2c3c7a4f3",
+        "mode": "real",
+        "test_double": false,
+        "error": "",
+        "missing": [],
+        "budget": {
+          "total_calls": 5,
+          "task_calls": {
+            "PROBE-deepseek-20261107T204107129199": 1,
+            "PROBE-jev-20261107T204125170871": 1,
+            "PROBE-hy4-20261107T204143395525": 1,
+            "TSK-d6593a17afa8e4eb": 2
+          },
+          "calls_by_role": {
+            "deepseek": 3,
+            "jev": 1,
+            "hy4": 1
+          },
+          "spent_by_currency": {},
+          "estimated_spent_by_currency": {
+            "USD": 1.432e-05,
+            "CNY": 0.000318
+          },
+          "reserved_by_currency": {
+            "CNY": 0.0,
+            "USD": 0.0
+          },
+          "reserved_calls": 0,
+          "by_role": {
+            "jev": {
+              "USD": 1.432e-05
+            },
+            "hy4": {
+              "CNY": 0.000318
+            }
+          },
+          "settled_count": 6,
+          "legacy_unallocated": false,
+          "legacy_role_calls_unknown": false,
+          "cost_unobserved_calls": 3,
+          "ledger_persistent": true
+        }
+      },
+      "model_identity": "deepseek/direct/deepseek-flash",
+      "finished_at": "2026-11-07T20:50:25.237727"
+    },
+    {
+      "source_hash": "ae73d54ecdb31ba649a964cdcc8761d19d20af950e2bdb429cb5c77a5af3d444",
+      "started_at": "2026-11-07T20:52:39.808032",
+      "task_id": "TSK-d6593a17afa8e4eb",
+      "automatic_retries": 0,
+      "before": {
+        "fact": 11,
+        "calculation": 6,
+        "review": 0,
+        "report_snapshot": 2
+      },
+      "after": {
+        "fact": 11,
+        "calculation": 6,
+        "review": 0,
+        "report_snapshot": 2
+      },
+      "status": "generated",
+      "draft_id": "EXD-2a3bd301b14afd71",
+      "display_kind": "真实模型生成的解释草稿",
+      "checks": {
+        "structure": {
+          "status": "passed",
+          "detail": {
+            "json_parseable": true,
+            "top_level_object": true,
+            "schema_shape_valid": true,
+            "no_forbidden_decision_keys": true,
+            "schema_version_match": true,
+            "task_id_match": true,
+            "required_top_keys": true,
+            "items_nonempty": true,
+            "item_fields_complete": true,
+            "all_refs_exist": true,
+            "kind_enum_valid": true,
+            "disclosure_fact_has_evidence": true,
+            "subject_period_unit_match": true,
+            "reference_scope_binding_valid": true,
+            "numeric_refs_match_tool_results": true,
+            "no_unsourced_numbers": true
+          }
+        },
+        "numeric": {
+          "status": "passed",
+          "detail": {
+            "unsourced_numbers": []
+          }
+        },
+        "semantic_support": {
+          "status": "unreviewed",
+          "note": "引用可定位与数值一致不等于语义支持；待人工/AI 审阅"
+        },
+        "human_decision": {
+          "status": "pending"
+        }
+      },
+      "failure": null,
+      "item_count": 1,
+      "call": {
+        "request_id": "REQ-a1ab47acfb022af9",
+        "called_at": "2026-11-07T12:52:47+00:00",
+        "model_identity": "deepseek/direct/deepseek-flash",
+        "status": "ok",
+        "latency_ms": 7410,
+        "usage": {
+          "prompt_tokens": 8997,
+          "completion_tokens": 1068,
+          "total_tokens": 10065,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 8357
+        },
+        "prompt_version": "n5-explain-v2",
+        "schema_version": "n5-explain-schema-v1",
+        "payload_hash": "e9c78cd135d065b6005d55b1db8beb4407251b6f7c67d95977e33ca2c3c7a4f3",
+        "mode": "real",
+        "test_double": false,
+        "error": "",
+        "missing": [],
+        "budget": {
+          "total_calls": 6,
+          "task_calls": {
+            "PROBE-deepseek-20261107T204107129199": 1,
+            "PROBE-jev-20261107T204125170871": 1,
+            "PROBE-hy4-20261107T204143395525": 1,
+            "TSK-d6593a17afa8e4eb": 3
+          },
+          "calls_by_role": {
+            "deepseek": 4,
+            "jev": 1,
+            "hy4": 1
+          },
+          "spent_by_currency": {},
+          "estimated_spent_by_currency": {
+            "USD": 1.432e-05,
+            "CNY": 0.000318
+          },
+          "reserved_by_currency": {
+            "CNY": 0.0,
+            "USD": 0.0
+          },
+          "reserved_calls": 0,
+          "by_role": {
+            "jev": {
+              "USD": 1.432e-05
+            },
+            "hy4": {
+              "CNY": 0.000318
+            }
+          },
+          "settled_count": 7,
+          "legacy_unallocated": false,
+          "legacy_role_calls_unknown": false,
+          "cost_unobserved_calls": 4,
+          "ledger_persistent": true
+        }
+      },
+      "model_identity": "deepseek/direct/deepseek-flash",
+      "finished_at": "2026-11-07T20:52:47.316696"
+    }
+  ],
+  "independent_readback": {
+    "at": "2026-11-07T20:55:20.059976",
+    "task_id": "TSK-d6593a17afa8e4eb",
+    "draft_id": "EXD-2a3bd301b14afd71",
+    "status": "generated",
+    "prompt_version": "n5-explain-v2",
+    "test_double": false,
+    "structure": "passed",
+    "numeric": "passed",
+    "semantic_support": "unreviewed",
+    "human_decision": "pending",
+    "normal_workspace": true,
+    "included_in_formal": 0,
+    "review_count": 0,
+    "sqlite_dump_unchanged_by_readback": true
+  },
+  "scope": "Time-bound receipts, not continuing health or human financial acceptance.",
+  "offline_regression": {
+    "tests": 778,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 270.699,
+    "exit_code": 0,
+    "source_hash": "e576e93f2364dca8c2af2b3fa67917f80983f23e924c717dbcc28625e65f376d",
+    "source_unchanged": true,
+    "run": "vault-live-full-final-20261107T205914500126",
+    "credentials_forwarded": false,
+    "command": ".venv/Scripts/python.exe -m pytest tests -q --tb=short --basetemp <isolated> --junitxml <run>/junit.xml"
+  },
+  "quality_gate": {
+    "verdict": "CONDITIONAL_PASS",
+    "scope": "Secure backend connection and bounded live trial",
+    "G1": "Three approved targets connected; bounded financial draft generated; missing business acceptance explicitly listed",
+    "G2": "Real protocol receipts and product draft checks, independent persisted readback",
+    "G3": "Receipts bind actual source, model and time; earlier failures preserved",
+    "G4": "778 offline tests, zero failures/errors/skips",
+    "G5": "Public PDF hash, Windows dependency, prompt v2, source and raw test command recorded",
+    "G6": "Fixed credential targets, secret masking tests; no Key in argv/env/frontend; no remote; human/formal decisions unchanged",
+    "G7": "Changed files limited to credential transport, schema delivery, identity, tests and necessary status documents",
+    "G8": "No invoice total, semantic or human acceptance, browser live-flow or platform claim",
+    "remaining": [
+      "semantic support review",
+      "independent human acceptance",
+      "real role comparison",
+      "browser live-model flow",
+      "platform/MCP"
+    ]
+  }
+}

@@ -1,0 +1,653 @@
+{
+  "snapshot_id": "SNP-b3b3c4421b534984",
+  "kind": "draft",
+  "formal": false,
+  "task_id": "TSK-727eb3fb541b34a3",
+  "task_version": 3,
+  "digest": "da2cb87aaf216e87c45206ccaca9e30a23ea18408329b3f0ac51636040a17672",
+  "generated_at": "2026-11-06T09:05:08+00:00",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-09-30",
+    "type": "q3"
+  },
+  "documents": [
+    {
+      "doc_id": "DOC-6892720aad5ccc84",
+      "parse_status": "ok",
+      "sha256": "442abf9f2b92f22a66b645ee40661b6f356dfe5ec82ff227f7f4177ae29c0d1f",
+      "variant": 1
+    }
+  ],
+  "review_sources": [
+    "test"
+  ],
+  "included": [
+    {
+      "basis": "2360d1356e06bf064a10eeb1280e1fd73aed8f195296d12eea2b370a5a8182a5",
+      "claim_id": "CLM-e400a01cf098464f",
+      "decision": null,
+      "gate_reasons": [
+        "事实修订 FCT-cd125eef1f4de01f#2 与已抽取原文不一致",
+        "缺少有效复核（未复核或已过期）"
+      ],
+      "metric_code": "M-OCF-PROFIT",
+      "refs": [
+        {
+          "kind": "calc",
+          "ref_id": "CAL-8d6ae7e43443a2ae",
+          "revision_no": null
+        },
+        {
+          "kind": "evidence",
+          "ref_id": "EV-6715cce06f356fe5",
+          "revision_no": null
+        },
+        {
+          "kind": "evidence",
+          "ref_id": "EV-f7eb310d77542206",
+          "revision_no": null
+        },
+        {
+          "kind": "fact",
+          "ref_id": "FCT-197e61fcbe3fbe85",
+          "revision_no": 1
+        },
+        {
+          "kind": "fact",
+          "ref_id": "FCT-cd125eef1f4de01f",
+          "revision_no": 2
+        }
+      ],
+      "review_id": null,
+      "review_seq": null,
+      "review_source": null,
+      "reviewer": null,
+      "text": "经营活动现金流量净额 / 归属于母公司股东的净利润 = 2.3626 倍（重算值；观察性指标，不构成盈余质量结论）"
+    },
+    {
+      "basis": "8ae2194ceb8356a3998ae507ccc0c9ec2e87b663c83aed82507d1133af2b9daf",
+      "claim_id": "CLM-9a028eff2db50609",
+      "decision": "accept",
+      "metric_code": "M-ASSET-GROWTH",
+      "refs": [
+        {
+          "kind": "calc",
+          "ref_id": "CAL-c6062bf38b68ebf6",
+          "revision_no": null
+        },
+        {
+          "kind": "evidence",
+          "ref_id": "EV-2fdd1fc2d8eb01e0",
+          "revision_no": null
+        },
+        {
+          "kind": "fact",
+          "ref_id": "FCT-a0385ef1b3932667",
+          "revision_no": 1
+        },
+        {
+          "kind": "fact",
+          "ref_id": "FCT-c0474ddea91def8b",
+          "revision_no": 1
+        }
+      ],
+      "review_id": "RVW-ba72b0c196453ff8",
+      "review_seq": 1,
+      "review_source": "test",
+      "reviewer": "drill-script",
+      "text": "资产总额较上年末增长 5.9665%（按期末 16476080 与上年末 15548388 重算，非披露增幅）"
+    },
+    {
+      "basis": "7239eb2237271dd91334f1da05e7d19889c57db7384035b3cd4ec109016a206b",
+      "claim_id": "CLM-f3da7c0d4c3ca9d9",
+      "decision": null,
+      "gate_reasons": [
+        "依据变化后未再复核",
+        "缺少有效复核（未复核或已过期）"
+      ],
+      "metric_code": "M-REVENUE-YOY",
+      "refs": [
+        {
+          "kind": "calc",
+          "ref_id": "CAL-785b5bd47f0eb830",
+          "revision_no": null
+        },
+        {
+          "kind": "evidence",
+          "ref_id": "EV-80061a8e2990f0e1",
+          "revision_no": null
+        },
+        {
+          "kind": "evidence",
+          "ref_id": "EV-cd4799b4a2a00c02",
+          "revision_no": null
+        },
+        {
+          "kind": "fact",
+          "ref_id": "FCT-aef34122b2669edb",
+          "revision_no": 1
+        },
+        {
+          "kind": "fact",
+          "ref_id": "FCT-b0c6a32701b162e0",
+          "revision_no": 1
+        },
+        {
+          "kind": "fact",
+          "ref_id": "FCT-b77afb77a4970d41",
+          "revision_no": 1
+        }
+      ],
+      "review_id": null,
+      "review_seq": null,
+      "review_source": null,
+      "reviewer": null,
+      "text": "营业收入同比增长 8.0182%（按本期累计 215653 与上年同期直接披露 199645 重算；原文披露同比 8.02%）"
+    }
+  ],
+  "excluded": [
+    {
+      "claim_id": "CLM-2653f6da70c8db90",
+      "metric_code": "M-OCF-PROFIT",
+      "reasons": [
+        "已被 CLM-e400a01cf098464f 替代"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "calc_id": "CAL-e8811b33bad9c657",
+      "spec": "SPEC-001",
+      "status": "applied",
+      "result": "2.8633",
+      "invalidated": true,
+      "historical": false,
+      "input_snapshot": "complete",
+      "inputs": [
+        {
+          "role": "ocf",
+          "kind": "fact",
+          "ref_id": "FCT-197e61fcbe3fbe85",
+          "revision_no": 1,
+          "value": "212631",
+          "source_value": "212631",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "profit",
+          "kind": "fact",
+          "ref_id": "FCT-cd125eef1f4de01f",
+          "revision_no": 1,
+          "value": "74262",
+          "source_value": "74262",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        }
+      ]
+    },
+    {
+      "calc_id": "CAL-8d6ae7e43443a2ae",
+      "spec": "SPEC-001",
+      "status": "applied",
+      "result": "2.3626",
+      "invalidated": false,
+      "historical": false,
+      "input_snapshot": "complete",
+      "inputs": [
+        {
+          "role": "ocf",
+          "kind": "fact",
+          "ref_id": "FCT-197e61fcbe3fbe85",
+          "revision_no": 1,
+          "value": "212631",
+          "source_value": "212631",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "profit",
+          "kind": "fact",
+          "ref_id": "FCT-cd125eef1f4de01f",
+          "revision_no": 2,
+          "value": "90000",
+          "source_value": "90000",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        }
+      ]
+    },
+    {
+      "calc_id": "CAL-5551cb647ba2ef97",
+      "spec": "SPEC-002A",
+      "status": "applied",
+      "result": "296.00",
+      "invalidated": true,
+      "historical": false,
+      "input_snapshot": "complete",
+      "inputs": [
+        {
+          "role": "profit",
+          "kind": "fact",
+          "ref_id": "FCT-cd125eef1f4de01f",
+          "revision_no": 1,
+          "value": "74262",
+          "source_value": "74262",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "profit_deducted",
+          "kind": "fact",
+          "ref_id": "FCT-9bd11baa972316e0",
+          "revision_no": 1,
+          "value": "73966",
+          "source_value": "73966",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        }
+      ]
+    },
+    {
+      "calc_id": "CAL-5becc37f69a5460a",
+      "spec": "SPEC-002A",
+      "status": "applied",
+      "result": "16034.00",
+      "invalidated": false,
+      "historical": false,
+      "input_snapshot": "complete",
+      "inputs": [
+        {
+          "role": "profit",
+          "kind": "fact",
+          "ref_id": "FCT-cd125eef1f4de01f",
+          "revision_no": 2,
+          "value": "90000",
+          "source_value": "90000",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "profit_deducted",
+          "kind": "fact",
+          "ref_id": "FCT-9bd11baa972316e0",
+          "revision_no": 1,
+          "value": "73966",
+          "source_value": "73966",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        }
+      ]
+    },
+    {
+      "calc_id": "CAL-42ee741a324e1886",
+      "spec": "SPEC-002B",
+      "status": "applied",
+      "result": "0.3986",
+      "invalidated": true,
+      "historical": false,
+      "input_snapshot": "complete",
+      "inputs": [
+        {
+          "role": "profit",
+          "kind": "fact",
+          "ref_id": "FCT-cd125eef1f4de01f",
+          "revision_no": 1,
+          "value": "74262",
+          "source_value": "74262",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "profit_deducted",
+          "kind": "fact",
+          "ref_id": "FCT-9bd11baa972316e0",
+          "revision_no": 1,
+          "value": "73966",
+          "source_value": "73966",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        }
+      ]
+    },
+    {
+      "calc_id": "CAL-58a9a8de05ad4d26",
+      "spec": "SPEC-002B",
+      "status": "applied",
+      "result": "17.8156",
+      "invalidated": false,
+      "historical": false,
+      "input_snapshot": "complete",
+      "inputs": [
+        {
+          "role": "profit",
+          "kind": "fact",
+          "ref_id": "FCT-cd125eef1f4de01f",
+          "revision_no": 2,
+          "value": "90000",
+          "source_value": "90000",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "profit_deducted",
+          "kind": "fact",
+          "ref_id": "FCT-9bd11baa972316e0",
+          "revision_no": 1,
+          "value": "73966",
+          "source_value": "73966",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        }
+      ]
+    },
+    {
+      "calc_id": "CAL-c6062bf38b68ebf6",
+      "spec": "SPEC-003",
+      "status": "applied",
+      "result": "5.9665",
+      "invalidated": false,
+      "historical": false,
+      "input_snapshot": "complete",
+      "inputs": [
+        {
+          "role": "begin",
+          "kind": "fact",
+          "ref_id": "FCT-c0474ddea91def8b",
+          "revision_no": 1,
+          "value": "15548388",
+          "source_value": "15548388",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2025-12-31",
+            "2025-12-31",
+            "instant"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "end",
+          "kind": "fact",
+          "ref_id": "FCT-a0385ef1b3932667",
+          "revision_no": 1,
+          "value": "16476080",
+          "source_value": "16476080",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-09-30",
+            "2026-09-30",
+            "instant"
+          ],
+          "currency": "CNY"
+        }
+      ]
+    },
+    {
+      "calc_id": "CAL-785b5bd47f0eb830",
+      "spec": "SPEC-004",
+      "status": "applied",
+      "result": "8.0182",
+      "invalidated": false,
+      "historical": false,
+      "input_snapshot": "complete",
+      "inputs": [
+        {
+          "role": "current",
+          "kind": "fact",
+          "ref_id": "FCT-b77afb77a4970d41",
+          "revision_no": 1,
+          "value": "215653",
+          "source_value": "215653",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "disclosed_yoy",
+          "kind": "fact",
+          "ref_id": "FCT-aef34122b2669edb",
+          "revision_no": 1,
+          "value": "8.02",
+          "source_value": "8.02",
+          "unit": "PCT",
+          "source_unit": "PCT",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "prior_direct",
+          "kind": "fact",
+          "ref_id": "FCT-b0c6a32701b162e0",
+          "revision_no": 1,
+          "value": "199645",
+          "source_value": "199645",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2025-01-01",
+            "2025-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        }
+      ]
+    },
+    {
+      "calc_id": "CAL-5be2b26bd2465abb",
+      "spec": "SPEC-005",
+      "status": "applied",
+      "result": "199641.73",
+      "invalidated": false,
+      "historical": false,
+      "input_snapshot": "complete",
+      "inputs": [
+        {
+          "role": "current",
+          "kind": "fact",
+          "ref_id": "FCT-b77afb77a4970d41",
+          "revision_no": 1,
+          "value": "215653",
+          "source_value": "215653",
+          "unit": "CNY_MM",
+          "source_unit": "CNY_MM",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        },
+        {
+          "role": "disclosed_yoy",
+          "kind": "fact",
+          "ref_id": "FCT-aef34122b2669edb",
+          "revision_no": 1,
+          "value": "8.02",
+          "source_value": "8.02",
+          "unit": "PCT",
+          "source_unit": "PCT",
+          "entity": "ENT-ISS-SSE:601328::consolidated",
+          "period": [
+            "2026-01-01",
+            "2026-09-30",
+            "duration_ytd"
+          ],
+          "currency": "CNY"
+        }
+      ]
+    }
+  ],
+  "evidence_index": [
+    {
+      "evidence_id": "EV-2fdd1fc2d8eb01e0",
+      "page": 2,
+      "doc_id": "DOC-6892720aad5ccc84",
+      "section": "2026年9月30日",
+      "locator": "row=资产总额;col=2026年9月30日",
+      "quote": "资产总额|16,476,080|15,548,388|5.97",
+      "quote_sha256": "8c2c211cf14d113ed2ae8a69449bea3b8d684506e4bcce7ed127158dedff5fe3"
+    },
+    {
+      "evidence_id": "EV-6715cce06f356fe5",
+      "page": 2,
+      "doc_id": "DOC-6892720aad5ccc84",
+      "section": "2026年 1至9月",
+      "locator": "row=净利润（归属于母公司股东）;col=2026年 1至9月",
+      "quote": "净利润（归属于母公司股东）|26,388|10.05|74,262|6.10",
+      "quote_sha256": "c013c1b86dfb04d899cd805ec1b7c881462aeb7e530939f23c8a476f82003bb8"
+    },
+    {
+      "evidence_id": "EV-80061a8e2990f0e1",
+      "page": 2,
+      "doc_id": "DOC-6892720aad5ccc84",
+      "section": "同比增减(%)",
+      "locator": "row=营业收入;col=同比增减(%)",
+      "quote": "营业收入|73,310|10.61|215,653|8.02",
+      "quote_sha256": "207e0d5be03bc15e4c7b9ae47ff078ba572d72e87217f8643246c9bdabe57e3f"
+    },
+    {
+      "evidence_id": "EV-88fffa14c4e46a8f",
+      "page": 2,
+      "doc_id": "DOC-6892720aad5ccc84",
+      "section": "2026年 1至9月",
+      "locator": "row=基本每股收益（归属于母公司普通股股东，人民币元）;col=2026年 1至9月",
+      "quote": "基本每股收益（归属于母公司普通股股东，人民币元）|0.27|28.57|0.79|(1.25)",
+      "quote_sha256": "2c97e4249ea604147d84054c8ce9a42384ecefd0c3bc4337d1d0caa349736cda"
+    },
+    {
+      "evidence_id": "EV-f1c65394dc1ce858",
+      "page": 2,
+      "doc_id": "DOC-6892720aad5ccc84",
+      "section": "2026年 1至9月",
+      "locator": "row=扣除非经常性损益的净利润（归属于母公司股东）;col=2026年 1至9月",
+      "quote": "扣除非经常性损益的净利润（归属于母公司股东）|26,366|11.39|73,966|6.32",
+      "quote_sha256": "fdd70ceb48f66f9fe8f17a269610a6b4b4025af726701222fd3d89a3e6a1c622"
+    },
+    {
+      "evidence_id": "EV-f7eb310d77542206",
+      "page": 2,
+      "doc_id": "DOC-6892720aad5ccc84",
+      "section": "2026年 1至9月",
+      "locator": "row=经营活动产生的现金流量净额;col=2026年 1至9月",
+      "quote": "经营活动产生的现金流量净额|不适用|不适用|212,631|61.75",
+      "quote_sha256": "bd3434fb063c4e6823f1fc47d37328052982fb4bed97e1d955c5934a06d5fd86"
+    },
+    {
+      "evidence_id": "EV-cd4799b4a2a00c02",
+      "page": 12,
+      "doc_id": "DOC-6892720aad5ccc84",
+      "section": "1月1日至9月30日止9个月期间 2026年 (未经审计)",
+      "locator": "row=一、营业收入;col=1月1日至9月30日止9个月期间 2026年 (未经审计)",
+      "quote": "一、营业收入|73,310|66,277|215,653|199,645",
+      "quote_sha256": "b395e74ab2a8a272d180554d348a45df7479111bba33720099afbb45698920e6"
+    }
+  ],
+  "capability_limits": [
+    "单份季报、单一公司、本地 CLI 复核入口；未接模型，结论均为确定性核验结果。",
+    "抽取只覆盖列明的字段；PDF 文本层缺失/加密/对象流的输入不支持，缺口如实列出。",
+    "reviewer 只是审计标签，不构成身份认证；本地单用户，没有多租户隔离。",
+    "算术与披露一致性核对只证明其覆盖的结构、算术与引用条件，不构成舞弊认定或行业判断。"
+  ]
+}

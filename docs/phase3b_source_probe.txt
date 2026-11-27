@@ -1,0 +1,18 @@
+# Phase 3B 来源探针（真实网络） phase3b_source_probe.txt
+# 时间：2026-11-06T19:11:14
+# 目标 URL：https://static.cninfo.com.cn/finalpage/2026-10-31/1225650048.PDF
+# 本地样例：D:\Financial Agent\ECV2026-财报核验风险线索Agent\data\601328_2026Q3.pdf
+
+verify_status = verified_pdf
+file_size     = 385037
+page_count    = 24
+version       = 1（force 重取；previous=None）
+sha256(cached)= 442abf9f2b92f22a66b645ee40661b6f356dfe5ec82ff227f7f4177ae29c0d1f
+download_url  = https://static.cninfo.com.cn/finalpage/2026-10-31/1225650048.PDF
+notes         = ['force 重取：内容与上一版本字节一致，版本号不变']
+
+sha256(local) = 442abf9f2b92f22a66b645ee40661b6f356dfe5ec82ff227f7f4177ae29c0d1f
+byte-identical = True
+→ 本地样例与公开公告字节完全一致（同一文件的证据）。
+
+范围声明：本次成功只证明'已知公告 URL → 受控下载 → 内容验证 → 字节比对'这一段取数能力；T1 自动公告检索仍未实现。

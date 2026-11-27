@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="finrisk-token" content="__FINRISK_TOKEN__"><title>衡鉴 · 金融助手</title>
+<link rel="stylesheet" href="/static/chat.css"></head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="/" aria-label="衡鉴首页"><span>衡</span>衡鉴<small>金融助手</small></a>
+  <button class="new-chat" id="new-chat">＋ 新对话</button>
+  <nav class="nav-switch" aria-label="侧栏内容"><button id="show-chats" class="active">对话</button><button id="show-docs">资料</button></nav>
+  <div id="conversation-list" class="conversation-list"></div>
+  <div id="all-documents" hidden></div>
+  <div class="sidebar-bottom"><button id="open-settings" class="link-button">设置</button><a href="/trust">使用说明</a></div>
+</aside>
+<main class="workspace">
+  <header class="chat-header"><button id="menu-toggle" class="icon-button" aria-label="展开或收起侧栏">☰</button><span id="conversation-title">新对话</span><button id="files-toggle" class="text-button">资料 <span id="file-count">0</span></button></header>
+  <div class="conversation-scroll" id="conversation-scroll">
+    <section class="welcome" id="welcome"><span class="welcome-mark">衡</span><h1>有什么工作，交给衡鉴？</h1><p>看财报、整理投研、读理财材料，直接说就好。</p>
+      <div class="suggestions">
+        <button data-example="帮我分析一份财报，找出值得关注的风险线索。" data-line="risk_review"><span>▤</span><b>分析财报</b><small>梳理数字与风险线索</small></button>
+        <button data-example="我想比较两期财报，整理成一份投研资料。" data-line="invest_research"><span>⌕</span><b>整理投研</b><small>对比资料，解释变化</small></button>
+        <button data-example="我想看懂一份理财产品材料，帮我核对风险、期限和费率。" data-line="wealth_edu"><span>◇</span><b>看懂理财材料</b><small>核对条款与关键信息</small></button>
+      </div>
+    </section>
+    <section id="messages" class="messages" aria-label="对话消息" aria-live="polite"></section>
+    <div id="activity" class="activity" role="status" hidden><span class="pulse"></span><span id="activity-text">正在处理你的问题…</span></div>
+  </div>
+  <form id="composer" class="composer">
+    <div id="attachment-chips" class="attachment-chips"></div>
+    <label class="sr-only" for="message-input">给衡鉴发送消息</label>
+    <textarea id="message-input" maxlength="8000" rows="2" placeholder="描述你的需求，或输入 @ 选择专家…"></textarea>
+    <div id="mention-menu" class="mention-menu" hidden><button type="button" data-expert="risk_review">@风险分析</button><button type="button" data-expert="invest_research">@投研</button><button type="button" data-expert="wealth_edu">@理财</button></div>
+    <div class="composer-tools"><div class="composer-left"><button type="button" id="attach-button" class="text-button" title="添加 PDF、图片或文本资料">＋ 添加资料</button><button type="button" id="expert-button" class="text-button">@ 专家</button><span id="expert-chip" hidden></span></div><button id="send-button" class="send-button" aria-label="发送消息" type="submit">发送 ↑</button></div>
+    <input type="file" id="file-input" accept=".pdf,.png,.jpg,.jpeg,.txt,.md" hidden>
+    <p id="composer-status" role="status"></p>
+  </form>
+  <p class="composer-hint">Enter 发送 · Shift + Enter 换行</p>
+</main>
+<aside class="materials" id="materials" hidden><header><b>本次资料</b><button id="close-files" class="icon-button" aria-label="关闭资料栏">×</button></header><div id="materials-content"></div></aside>
+<dialog id="settings-dialog"><header><strong>设置</strong><button id="close-settings" class="icon-button" aria-label="关闭设置">×</button></header>
+  <div class="settings-body"><h3>回答风格</h3><p class="empty-note">只改变表达方式与详略；证据、口径与缺口说明不会因此省略。</p><div id="style-options"></div>
+  <p id="settings-status" role="status"></p></div></dialog>
+<dialog id="document-preview"><header><strong id="preview-title">资料预览</strong><div><a id="preview-download" download="衡鉴资料.html">下载 HTML</a><button id="copy-link" class="text-button">复制链接</button><button id="close-preview" class="icon-button" aria-label="关闭预览">×</button></div></header><iframe id="preview-frame" sandbox="" title="生成的资料"></iframe><p id="preview-status" role="status"></p></dialog>
+<script src="/static/chat.js"></script></body></html>

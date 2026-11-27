@@ -1,0 +1,15 @@
+== Phase 3B.1 缺口复现（全部在隔离临时目录中执行）==
+
+[1] 文件被同长度替换后（sha 已不符）：
+    fetch 回读       -> cached=True, verify_status='verified_pdf'   <== 把损坏缓存当有效回读
+    load_manifest    -> 通过（documents=1）   <== 清单只比对记录元数据
+    register 判断依据 -> record.verified=True（不校验文件字节）   <== 会把损坏来源登记为文档
+
+[2] 真实契约形状的 SearchResponse（models.py 字段名）喂给客户端：
+    _to_hits -> 直接抛 InvalidInput: 候选证据必须可定位：doc_key 与 chunk_id 不可缺
+    <== 真实契约字段名(source_file/chunk_id)读不出来，source.file 取空 doc_key，整次检索无法转换 —— 客户端与真实服务不兼容，且失败无类别诊断
+
+[3] hits_are_read_only() 返回值 = None（空函数；对调用链副作用零证明力）
+
+[4] tools/phase3a_browser_check.py N 段按 mtime 取最新 *.md —— 取证对象与本次按钮操作/快照无身份关联（执行器缺口，另修）。
+    现状含 mtime 取最新：True

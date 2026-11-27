@@ -1,0 +1,22 @@
+[1] ----------------------------------------
+[1] 未确认事实参与计算：status=applied result=2.8633 calc_id=CAL-8b012b365f018685（已落库，get 成功=True）
+[1b] ----------------------------------------
+[1b] 调用方自造 CalcInput(999999) 被接受：result=13.4658
+[2] ----------------------------------------
+[2] 直接引用事实的线索在事实改版后：review_state=accepted review.stale=[False]
+[2b] ----------------------------------------
+[2b] A.invalidated=True B.invalidated=False（B 依赖 A，应随 A 一起失效）
+[3] ----------------------------------------
+[3] 第一次 accept 成功
+[3] 抛出 IntegrityError: UNIQUE constraint failed: review.review_id
+[4] ----------------------------------------
+[4] 抛出 IntegrityError: UNIQUE constraint failed: document.doc_id
+[5] ----------------------------------------
+[5] 写时 ocf: currency=CNY entity=ENT-ISS-SSE:601328::consolidated period=2026-01-01~2026-09-30 type=duration_ytd
+[5] 读回 ocf: currency='' entity='' period=0001-01-01~0001-01-01 type=instant
+[6] ----------------------------------------
+[6] 请求 A patch_id=PAT-d1984752731826cd
+[6] 抛出 IntegrityError: UNIQUE constraint failed: patch.patch_id
+[6b] ----------------------------------------
+[6b] 调用方看到的版本=3，第一次修改后版本=4
+[6b] 用旧视图再改竟然成功：patch=PAT-36c1b1126050ea1f version=5

@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信任与边界 · 衡鉴</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  body { padding: 0; background: var(--bg); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px 72px; }
+
+  header.brandbar {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1040px; margin: 0 auto; padding: 14px 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  header.brandbar .bm {
+    width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(140deg, #0f2c4a, #1b4f80 60%, #2b6ea8); color: #fff;
+    font-weight: 700; font-size: 16px; flex: none;
+    box-shadow: 0 3px 10px rgba(15, 44, 74, .24);
+  }
+  header.brandbar .bt { display: flex; flex-direction: column; line-height: 1.22; }
+  header.brandbar .bt strong { font-size: 15px; letter-spacing: .1em; color: #0f2c4a; }
+  header.brandbar .bt em { font-style: normal; font-size: 11.5px; color: #5b6b7f; }
+  header.brandbar .bk {
+    font-size: 12.5px; color: #1e5f9e; text-decoration: none;
+    border: 1px solid #d8e1ef; border-radius: 999px; padding: 6px 12px;
+    background: #fff; white-space: nowrap; margin-left: 8px;
+  }
+  header.brandbar .bk:first-of-type { margin-left: auto; }
+  header.brandbar .bk:hover { background: #eef4fb; border-color: #c3d8ec; }
+  header.brandbar .bk.on { background: #1e5f9e; border-color: #1e5f9e; color: #fff; }
+
+  /* 首屏：一句主张 + 一句具体说法，不放规格 */
+  .hero { padding: 54px 0 34px; border-bottom: 1px solid var(--line); }
+  .hero-kicker {
+    margin: 0 0 12px; font-size: 12.5px; letter-spacing: .12em;
+    color: #1e5f9e; font-weight: 600;
+  }
+  .hero h1 {
+    margin: 0 0 14px; font-size: 34px; line-height: 1.28;
+    letter-spacing: -.01em; color: #12283f; font-weight: 680;
+  }
+  .hero .lede {
+    margin: 0; max-width: 62ch; font-size: 15.5px; line-height: 1.75; color: #4a5c70;
+  }
+  .hero .meta {
+    margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap;
+    font-size: 12px; color: #6b7d92;
+  }
+  .hero .meta span {
+    border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; background: #fff;
+  }
+
+  section { margin-top: 42px; }
+  section > h2 {
+    margin: 0 0 6px; font-size: 19px; color: #12283f; font-weight: 650;
+    letter-spacing: -.005em;
+  }
+  section > .sub { margin: 0 0 18px; font-size: 13px; color: #6b7d92; line-height: 1.7; }
+
+  /* 数字链：一条结论从原文走到复核 */
+  .chain { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .chain-row {
+    display: grid; grid-template-columns: 132px minmax(0, 1fr) 218px;
+    gap: 14px; padding: 13px 18px; border-top: 1px solid var(--line);
+    align-items: baseline; font-size: 13.5px;
+  }
+  .chain-row:first-child { border-top: none; background: #f8fafc; }
+  .chain-row .step { color: #6b7d92; font-size: 12px; }
+  .chain-row .val { color: #12283f; font-weight: 600; }
+  .chain-row .val small { display: block; font-weight: 400; color: #6b7d92; font-size: 12px; margin-top: 3px; }
+  .chain-row .id {
+    font-family: var(--mono); font-size: 11px; color: #7b8a9c;
+    overflow-wrap: anywhere; text-align: right;
+  }
+  .chain-foot {
+    padding: 13px 18px; border-top: 1px solid var(--line); background: #f8fafc;
+    font-size: 12.5px; color: #4a5c70; line-height: 1.7;
+  }
+
+  /* 承诺 / 不承诺：两列对举，各自跟可核验事实 */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: #fff; }
+  .card h3 { margin: 0 0 14px; font-size: 14px; letter-spacing: .02em; }
+  .card.can h3 { color: #1a6b3c; }
+  .card.cannot h3 { color: #9a4a1a; }
+  .card ul { margin: 0; padding-left: 0; list-style: none; }
+  .card li {
+    position: relative; padding: 9px 0 9px 20px; font-size: 13px; line-height: 1.65;
+    color: #3d4d60; border-top: 1px solid #f0f3f7;
+  }
+  .card li:first-child { border-top: none; padding-top: 0; }
+  .card li::before {
+    content: ""; position: absolute; left: 3px; top: 17px;
+    width: 6px; height: 6px; border-radius: 2px;
+  }
+  .card.can li::before { background: #2f9e5e; }
+  .card.cannot li::before { background: #d0762e; }
+  .card li b { color: #12283f; font-weight: 600; }
+  .card li code {
+    font-family: var(--mono); font-size: 11.5px; background: #f3f6fa;
+    padding: 1px 5px; border-radius: 4px; color: #3b5570;
+  }
+
+  /* 限制清单：表格化，便于逐条追问 */
+  table.limits { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+  table.limits caption {
+    caption-side: top; text-align: left; font-size: 12px;
+    color: #6b7d92; padding-bottom: 10px;
+  }
+  table.limits th {
+    text-align: left; font-size: 11.5px; letter-spacing: .04em; color: #6b7d92;
+    font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--line);
+    background: #f8fafc; white-space: nowrap;
+  }
+  table.limits td { padding: 11px 14px; border-bottom: 1px solid #eef2f6; vertical-align: top; line-height: 1.6; }
+  table.limits td:first-child { color: #12283f; font-weight: 600; white-space: nowrap; }
+  table.limits tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block; font-size: 10.5px; padding: 1px 7px; border-radius: 999px;
+    border: 1px solid; white-space: nowrap;
+  }
+  .tag.open { color: #9a4a1a; border-color: #e8cdb4; background: #fdf3e9; }
+  .tag.partial { color: #8a6a10; border-color: #e6d79f; background: #fdf8e6; }
+  .tag.done { color: #1a6b3c; border-color: #b9dfc8; background: #eef8f2; }
+
+  /* 数据流向 */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .flow-step {
+    border: 1px solid var(--line); border-radius: 10px; padding: 15px 16px;
+    background: #fff; position: relative;
+  }
+  .flow-step .n {
+    font-family: var(--mono); font-size: 10.5px; color: #9aa8b8; letter-spacing: .08em;
+  }
+  .flow-step h4 { margin: 6px 0 7px; font-size: 13px; color: #12283f; }
+  .flow-step p { margin: 0; font-size: 12px; line-height: 1.65; color: #5d6e82; }
+
+  /* 状态自评 */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .stat {
+    border: 1px solid var(--line); border-radius: 10px; padding: 15px 16px; background: #fff;
+  }
+  .stat .k { font-size: 11.5px; color: #6b7d92; line-height: 1.5; }
+  .stat .v {
+    margin-top: 7px; font-size: 22px; font-weight: 650; color: #12283f;
+    letter-spacing: -.01em; font-variant-numeric: tabular-nums;
+  }
+  .stat .v small { font-size: 12px; font-weight: 500; color: #6b7d92; margin-left: 3px; }
+  .stat.warn .v { color: #9a4a1a; }
+
+  .note {
+    margin-top: 16px; padding: 13px 16px; border-radius: 9px;
+    background: #f6f8fb; border: 1px solid #e6ecf4;
+    font-size: 12.5px; line-height: 1.75; color: #4a5c70;
+  }
+  .note b { color: #12283f; }
+
+  footer {
+    margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 12px; color: #7b8a9c; line-height: 1.85;
+  }
+  footer code { font-family: var(--mono); font-size: 11.5px; }
+
+  @media (max-width: 860px) {
+    .hero h1 { font-size: 26px; }
+    .pair, .flow, .stat-grid { grid-template-columns: 1fr; }
+    .chain-row { grid-template-columns: 1fr; gap: 5px; }
+    .chain-row .id { text-align: left; }
+    header.brandbar { flex-wrap: wrap; }
+    header.brandbar .bk:first-of-type { margin-left: 0; }
+    table.limits { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="brandbar">
+  <span class="bm">衡</span>
+  <span class="bt"><strong>衡鉴</strong><em>财报核验与风险线索 Agent</em></span>
+  <a class="bk" href="/">核验工作台</a>
+  <a class="bk" href="/research">投研资料工作台</a>
+  <a class="bk" href="/web-search">资料检索</a>
+  <a class="bk on" href="/trust">信任与边界</a>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <p class="hero-kicker">数字有来路，结论有边界。</p>
+    <h1>这一页不写我们多好，只写你能亲自验证什么。</h1>
+    <p class="lede">
+      下面每一条都对应产品里一个能点开的地方，或者一条能当场跑的记录。
+      做不到的也写在里面——共 11 条，逐条注明原因。你可以拿它当验收清单来质疑我们。
+    </p>
+    <div class="meta">
+      <span>更新时间 2026-11-15</span>
+      <span>数据来源：本地运行记录</span>
+      <span>未使用客户数据</span>
+    </div>
+  </div>
+
+  <!-- 1. 可当场验证的样例 -->
+  <section>
+    <h2>一、一条数字的完整来路</h2>
+    <p class="sub">
+      这是公开披露的交通银行（601328）2026 年半年度报告。从原文到复核，每一步都留了编号，
+      可以在工作台里逐个查。不是示意，是跑出来的。
+    </p>
+
+    <div class="chain">
+      <div class="chain-row">
+        <span class="step">① 披露原文</span>
+        <span class="val">142,343 百万元
+          <small>报表列「1月1日至6月30日止6个月期间 2026年」，报告期 2026-01-01 至 2026-06-30</small>
+        </span>
+        <span class="id">原文按页与列定位</span>
+      </div>
+      <div class="chain-row">
+        <span class="step">② 登记为事实</span>
+        <span class="val">营业收入 · 本期
+          <small>口径：合并报表、中国会计准则；与「上期」「披露同比」分成三条独立事实</small>
+        </span>
+        <span class="id">FCT-acfad736607b55ff · r1</span>
+      </div>
+      <div class="chain-row">
+        <span class="step">③ 取上期数</span>
+        <span class="val">133,368 百万元
+          <small>同一张表的上期列，报告期 2025-01-01 至 2025-06-30</small>
+        </span>
+        <span class="id">FCT-4d76a7c3b2365b8e · r1</span>
+      </div>
+      <div class="chain-row">
+        <span class="step">④ 披露同比</span>
+        <span class="val">6.73%
+          <small>原文「增减(%)」列披露值，作为独立事实登记，不参与计算</small>
+        </span>
+        <span class="id">FCT-b62c959f4895913d · r1</span>
+      </div>
+      <div class="chain-row">
+        <span class="step">⑤ 代码重算</span>
+        <span class="val">6.7295%
+          <small>公式 <code>(current - prior_direct) / prior_direct * 100</code>，保留 4 位小数</small>
+        </span>
+        <span class="id">CAL-1a283fbfcf2f6f27 · SPEC-004</span>
+      </div>
+      <div class="chain-row">
+        <span class="step">⑥ 反向勾稽</span>
+        <span class="val">133,367.38 百万元
+          <small>公式 <code>current / (1 + yoy/100)</code>，用披露同比反推上期，与③相差 0.62</small>
+        </span>
+        <span class="id">CAL-83ddaf2471fd5acd · SPEC-005</span>
+      </div>
+      <div class="chain-foot">
+        <b>这 0.62 百万元不是误差没消掉，而是刻意留住的东西。</b>
+        披露值本身已四舍五入到百万元，反推必然有尾差。系统不把它抹平凑成整数，
+        而是把差额显式算出来给你看——抹平了才叫不可验。
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 承诺 / 不承诺 -->
+  <section>
+    <h2>二、承诺与不承诺</h2>
+    <p class="sub">左边是我们敢写进合同的能力，右边是我们不会拿来说事的东西。两边同等重要。</p>
+
+    <div class="pair">
+      <div class="card can">
+        <h3>我们承诺</h3>
+        <ul>
+          <li><b>披露数字点得回原文</b>　每个数值绑定到具体页、表、列与报告期，能逐条回看。</li>
+          <li><b>计算数字点得回公式</b>　同比、比率、勾稽只由代码算，公式与输入快照一起存档。</li>
+          <li><b>模型不写数值</b>　模型只负责写解释的话；一旦出现无来源数字，整段判不通过。</li>
+          <li><b>不通过就不出草稿</b>　校验未过的内容被隔离，不会混进可读正文。</li>
+          <li><b>正式导出必须有人签字</b>　逐条断言复核通过才允许导出，签字是审计标签，可追溯到人。</li>
+          <li><b>缺陷公开登记</b>　已知问题进 bad case 库，共 16 条，模板可查。</li>
+        </ul>
+      </div>
+      <div class="card cannot">
+        <h3>我们不承诺</h3>
+        <ul>
+          <li><b>不承诺可用性</b>　当前是单机本地部署，没有 SLA、没有集群、没有灾备。别拿它当在线服务用。</li>
+          <li><b>不承诺收益</b>　不做评级、不给买卖建议、不预测股价。它只核对披露，不判断好坏。</li>
+          <li><b>不承诺模型判断准确率</b>　模型输出属于草稿，正确性责任在复核人，不在模型。</li>
+          <li><b>不承诺覆盖所有版式</b>　已知两类版式抽不全，写在第 3 节，未修完不吹。</li>
+          <li><b>不替代审计与复核责任</b>　工具只提供证据链，签字责任仍由人承担。</li>
+          <li><b>不承诺数据不出本机以外的场景</b>　调用外部模型时会有内容外发，具体见第 4 节。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 已知边界 -->
+  <section>
+    <h2>三、已知做不到的（11 条）</h2>
+    <p class="sub">
+      这张表是我们自己列的短板，不是别人挑出来的。状态只有三种：已完成、部分完成、未完成——
+      不给模糊措辞。
+    </p>
+
+    <table class="limits">
+      <caption>口径：截至 2026-11-15，本地实测；三份公开财报样本为交通银行 2025Q3、2026H1、2026Q3。</caption>
+      <thead>
+        <tr><th>项目</th><th>现状</th><th>为什么</th><th>状态</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>完整字段抽取</td>
+          <td>三份样本分别抽出 11 / 8 / 10 个字段</td>
+          <td>只有 1 份达到完整；另两份各缺 2–3 项，见下三行</td>
+          <td><span class="tag partial">部分完成 1/3</span></td>
+        </tr>
+        <tr>
+          <td>每股收益</td>
+          <td>两份样本缺 <code>eps</code></td>
+          <td>一类是「基本及稀释」合并列示，一类是跨段表格被切碎；两种版式都未覆盖</td>
+          <td><span class="tag open">未完成</span></td>
+        </tr>
+        <tr>
+          <td>三时点同比</td>
+          <td>只在恰好两列时点时才绑定</td>
+          <td>三列时点的表会被判「可比口径未定」，选择保守不猜</td>
+          <td><span class="tag open">未完成</span></td>
+        </tr>
+        <tr>
+          <td>半年报单季值</td>
+          <td>不产出 <code>revenue_q3</code></td>
+          <td>半年报本身没有单季列，这是<b>正确缺失</b>，不硬凑</td>
+          <td><span class="tag done">按设计</span></td>
+        </tr>
+        <tr>
+          <td>正式交付</td>
+          <td>草稿 3/3 成功，正式导出 0/3</td>
+          <td>全部卡在「缺少有效人工复核」；没有真人签字就不放行</td>
+          <td><span class="tag open">未完成 0/3</span></td>
+        </tr>
+        <tr>
+          <td>人工逐条复核</td>
+          <td>0 条</td>
+          <td>需要真人逐断言签署，不能由系统代签</td>
+          <td><span class="tag open">未开始</span></td>
+        </tr>
+        <tr>
+          <td>语义支持判断</td>
+          <td>全部标记 <code>unreviewed</code></td>
+          <td>结构校验通过不等于语义成立，两件事分开记</td>
+          <td><span class="tag open">未开始</span></td>
+        </tr>
+        <tr>
+          <td>意图识别</td>
+          <td>规则基线，换说法后 0.25</td>
+          <td>不是模型准确率，只是关键词基线；不对外报数</td>
+          <td><span class="tag partial">基线可用</span></td>
+        </tr>
+        <tr>
+          <td>任务完成率</td>
+          <td>实测 0.0</td>
+          <td>按「端到端无需人工介入」口径统计，当前必然为 0</td>
+          <td><span class="tag open">未完成</span></td>
+        </tr>
+        <tr>
+          <td>产品线覆盖</td>
+          <td>2 条可用，1 条未开放</td>
+          <td>投教与产品资料核对需要独立上下文，不复用财报结构</td>
+          <td><span class="tag open">1 条未开</span></td>
+        </tr>
+        <tr>
+          <td>部署形态</td>
+          <td>本地单机；容器可自检但不对外</td>
+          <td>缺鉴权、TLS 与来源白名单，不具备对外服务条件</td>
+          <td><span class="tag open">未上线</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <b>为什么把短板公开写出来？</b>
+      因为一个只在优点上说得好听的东西，你没法验收。上面每一条都能对应到工作台里的一个具体表现，
+      你若发现实际表现比这里写得好，那说明我们更新不及时，请按这里保守的写法定责。
+    </div>
+  </section>
+
+  <!-- 4. 数据流向 -->
+  <section>
+    <h2>四、数据往哪里走</h2>
+    <p class="sub">
+      默认全在本地。只有你主动点「生成解释」时，才会把限定范围内的材料片段发给模型；
+      发了几次、花了多少，都记在账上，可查。
+    </p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="n">STEP 1</div>
+        <h4>本地解析</h4>
+        <p>PDF 在你的机器上解析，事实、计算、快照全部落本地数据库。默认不外发。</p>
+      </div>
+      <div class="flow-step">
+        <div class="n">STEP 2</div>
+        <h4>最小外发</h4>
+        <p>只发已核对的事实值与公式结果，不发整份 PDF；附数据时点与任务编号，便于追溯。</p>
+      </div>
+      <div class="flow-step">
+        <div class="n">STEP 3</div>
+        <h4>回来就校验</h4>
+        <p>模型只写说明文字。数值一律与内核结果对账，出现无来源数字整段判不通过并隔离。</p>
+      </div>
+      <div class="flow-step">
+        <div class="n">STEP 4</div>
+        <h4>人签才出</h4>
+        <p>逐条断言复核通过、且摘要无冲突，才生成正式导出文件。签字人记进审计日志。</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>三道外部闸门不可绕过：</b>调用总量有上限、单任务有上限、超限直接拒绝而不是降级偷偷跑；
+      每次调用都进账本，费用即使取不到也记为「未观测」而不是 0。本轮真实调用 5 次，全部可查。
+    </div>
+  </section>
+
+  <!-- 5. 当前状态自评 -->
+  <section>
+    <h2>五、我们自己打的当前状态</h2>
+    <p class="sub">这些数字每周更新一次。下滑不代表项目坏了，代表我们不再自欺。</p>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="k">自动化测试</div>
+        <div class="v">1439 <small>例 / 0 失败</small></div>
+      </div>
+      <div class="stat">
+        <div class="k">已知缺陷登记</div>
+        <div class="v">16 <small>条 / 模板可查</small></div>
+      </div>
+      <div class="stat warn">
+        <div class="k">完整抽取</div>
+        <div class="v">1 / 3 <small>份样本</small></div>
+      </div>
+      <div class="stat warn">
+        <div class="k">正式交付</div>
+        <div class="v">0 / 3 <small>份样本</small></div>
+      </div>
+      <div class="stat warn">
+        <div class="k">人工复核</div>
+        <div class="v">0 <small>条</small></div>
+      </div>
+      <div class="stat">
+        <div class="k">真实模型外发</div>
+        <div class="v">5 <small>次（本轮）</small></div>
+      </div>
+      <div class="stat">
+        <div class="k">可用模型链路</div>
+        <div class="v">1 / 3 <small>个角色</small></div>
+      </div>
+      <div class="stat warn">
+        <div class="k">对外服务</div>
+        <div class="v">未上线 <small>仅本地</small></div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>请按最保守的那个数理解我们：</b>测试 1439 例通过，只证明代码没坏；不证明结论对。
+      结论对不对，取决于有没有真人签那 0 条复核。在那之前，任何一份正式报告都出不来，这是设计如此。
+    </div>
+  </section>
+
+  <footer>
+    衡鉴 · 财报核验与风险线索 Agent　|　本页所述状态截至 2026-11-15，随版本更新。<br>
+    样例数据来自公开披露的定期报告（交通银行 601328），未使用任何客户数据或非公开材料。<br>
+    能力登记与证据编号见 <code>CAPABILITY-REGISTER</code>；评测记录见 <code>EVAL-047</code>、<code>EVAL-048</code>。
+  </footer>
+
+</div>
+</body>
+</html>

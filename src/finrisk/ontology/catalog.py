@@ -1,0 +1,428 @@
+"""财报核验域本体目录（`fin-ontology-v1`）。
+
+这个文件是**人写的**，不是自动抽取的。它回答三个问题：
+
+1. 产品里出现的东西**是什么**（类）：核验任务、披露文件、报表、报表行项目、
+   合同、义务、事件、指标、披露值、计算值、结论、风险信号、核验发现……
+2. 它们之间**是哪种关系**（对象属性）：`导致` / `先于` / `产生义务` /
+   `源自` / `引用` / `与…矛盾` / `取代` ……
+   外键只说明"有联系"，这里说明"是哪种联系"。
+3. 同一个东西**该怎么称呼**（规范名 + 别名）：一个概念只有一个规范中文名。
+
+举用户提的那个例子——"一份 PDF 属于什么、和另一个有什么关系、
+又导致了什么"——在本体里是一条可查的路径：
+
+    DisclosureDocument --containsEvidence--> Evidence
+    DisclosureDocument --hasIssuer--> Issuer
+    Contract(是 Disclosure 的子类) --createsObligation--> Obligation
+    Obligation --triggers--> Event
+    Event --causes--> Event --affects--> NumericFact
+
+边界（对外材料必须原样带上）
+------------------------------
+- 这是**小本体**：只登记产品实际用到的概念，不声称覆盖整个金融域。
+- 未登记术语一律 `unknown`，不猜、不就近归并。
+- 一致性 = **术语归一**（同一概念同一说法），不等于语义等价判定。
+"""
+from __future__ import annotations
+
+from .model import (Concept, DataProperty, ObjectProperty, Ontology,
+                    build as _build)
+
+PREFIX = "FIN:"
+VERSION = "v1"
+
+# --------------------------------------------------------------------------- #
+# 类
+# --------------------------------------------------------------------------- #
+CONCEPTS: tuple[Concept, ...] = (
+    # ---- 任务与主体 -------------------------------------------------------
+    Concept("FIN:ReviewTask", "核验任务",
+            "一次针对某个主体、某个期间的财报核验工作单元；所有对象都在它下面归属。",
+            aliases=("任务",)),
+    Concept("FIN:Entity", "主体",
+            "能承担责任、能拥有权利的业务实体。抽象类，不直接实例化。",
+            abstract=True, aliases=("实体",)),
+    Concept("FIN:Issuer", "发行主体",
+            "编制并披露财务信息的法律主体。", parent="FIN:Entity",
+            aliases=("发行人", "上市公司", "被核验公司")),
+    Concept("FIN:Listing", "上市证券",
+            "与发行主体对应的证券身份（市场 + 代码）。", parent="FIN:Entity",
+            aliases=("证券", "股票")),
+    # ---- 期间 -------------------------------------------------------------
+    Concept("FIN:Period", "期间",
+            "财务信息所覆盖的时间范围；时点与期间段是两种不同语义。",
+            aliases=("报告期",)),
+    Concept("FIN:InstantPeriod", "时点",
+            "某一日的余额状态（如期末总资产）。", parent="FIN:Period",
+            aliases=("期末时点",)),
+    Concept("FIN:DurationPeriod", "期间段",
+            "从年初或季度初到期末的累计区间。", parent="FIN:Period",
+            aliases=("累计期间",)),
+    # ---- 披露与文档 -------------------------------------------------------
+    Concept("FIN:Disclosure", "披露",
+            "对外公开的材料或其中可引用的部分。抽象类。",
+            abstract=True, aliases=("披露材料",)),
+    Concept("FIN:DisclosureDocument", "披露文件",
+            "一份可定位的披露原文（PDF/公告），是取证的最终来源。",
+            parent="FIN:Disclosure", aliases=("PDF", "公告", "财报文件"),
+            requires_provenance=True),
+    Concept("FIN:Statement", "财务报表",
+            "由行项目组成的正式报表。抽象类。", parent="FIN:Disclosure",
+            abstract=True, aliases=("报表",)),
+    Concept("FIN:BalanceSheet", "资产负债表",
+            "反映时点财务状况的报表。", parent="FIN:Statement"),
+    Concept("FIN:IncomeStatement", "利润表",
+            "反映期间经营成果的报表。", parent="FIN:Statement"),
+    Concept("FIN:CashFlowStatement", "现金流量表",
+            "反映期间现金流入流出的报表。", parent="FIN:Statement"),
+    Concept("FIN:StatementLineItem", "报表行项目",
+            "报表中的一行（如「营业收入」行）；它是「表单」的组成单元，"
+            "本身不是数值，数值由披露值承担。", parent="FIN:Disclosure",
+            aliases=("表单行", "行项目")),
+    Concept("FIN:NoteDisclosure", "附注",
+            "对报表项目的文字或表格补充说明。", parent="FIN:Disclosure",
+            aliases=("报表附注",)),
+    Concept("FIN:Evidence", "原文证据",
+            "从披露文件中定位到的一段原文（含页码与引文哈希）。",
+            parent="FIN:Disclosure", aliases=("证据片段", "原文片段"),
+            requires_provenance=True),
+    Concept("FIN:Contract", "合同",
+            "约定权利义务的书面文件；它属于披露材料，同时会产生义务。",
+            parent="FIN:Disclosure", aliases=("协议", "合同文本")),
+    Concept("FIN:GuaranteeContract", "担保合同",
+            "为他方债务提供担保的合同。", parent="FIN:Contract"),
+    Concept("FIN:LoanContract", "借款合同",
+            "约定借款金额、利率与期限的合同。", parent="FIN:Contract"),
+    Concept("FIN:Obligation", "义务",
+            "合同或承诺产生的给付/履约责任；它不是事件，但会触发事件。",
+            aliases=("承诺义务",)),
+    # ---- 计量 -------------------------------------------------------------
+    Concept("FIN:Measure", "计量",
+            "一个「关于某主体、某期间、某口径」的数值或取值。抽象类。",
+            abstract=True, aliases=("计量项",)),
+    Concept("FIN:Metric", "指标",
+            "指标定义（如「营业收入」），不承载具体数值。", parent="FIN:Measure",
+            aliases=("指标定义",)),
+    Concept("FIN:NumericFact", "数值事实",
+            "一个可回溯到证据的具体数值。", parent="FIN:Measure",
+            aliases=("事实", "数字事实"), requires_provenance=True),
+    Concept("FIN:DisclosedFact", "披露值",
+            "直接从原文抽取的数值。", parent="FIN:NumericFact"),
+    Concept("FIN:DerivedValue", "计算值",
+            "由代码按公式从其他数值算出的结果；不得冒充披露值。",
+            parent="FIN:NumericFact", aliases=("推导值",),
+            requires_provenance=True),
+    Concept("FIN:Assumption", "分析假设",
+            "人工设定的情景值；不进入正式计算与导出。", parent="FIN:Measure",
+            aliases=("假设值",)),
+    # ---- 结论与信号 -------------------------------------------------------
+    Concept("FIN:Claim", "结论",
+            "产品给出的、需要依据支撑的一句话。抽象类。", abstract=True,
+            aliases=("主张",)),
+    Concept("FIN:NumericClaim", "数值结论",
+            "含具体数字的结论。", parent="FIN:Claim"),
+    Concept("FIN:QualitativeClaim", "定性结论",
+            "不含具体数字的判断（如「存在披露但未给出金额」）。",
+            parent="FIN:Claim"),
+    Concept("FIN:RiskSignal", "风险信号",
+            "值得人工关注的线索；它不是结论，也不等于已确认的问题。",
+            aliases=("风险线索",)),
+    Concept("FIN:AnomalySignal", "异常信号",
+            "数值或趋势上的异常。", parent="FIN:RiskSignal"),
+    Concept("FIN:ConsistencyIssue", "勾稽不一致",
+            "跨报表或跨期数字之间对不上。", parent="FIN:RiskSignal",
+            aliases=("勾稽差异",)),
+    # ---- 事件 -------------------------------------------------------------
+    Concept("FIN:Event", "事件",
+            "在某个时点发生、能影响数值或义务的业务事实。", aliases=("业务事件",)),
+    Concept("FIN:CorporateEvent", "公司事件",
+            "公司层面的动作（分红、增发、并购、诉讼等）。", parent="FIN:Event"),
+    Concept("FIN:AccountingEvent", "会计事件",
+            "账务处理动作（计提、减值、重分类等）。", parent="FIN:Event",
+            aliases=("计提事件",)),
+    Concept("FIN:MarketEvent", "市场事件",
+            "外部市场层面的变化（利率、汇率、价格等）。", parent="FIN:Event"),
+    # ---- 核验发现 ---------------------------------------------------------
+    Concept("FIN:Finding", "核验发现",
+            "核验过程中得到的、需要展示给用户的观察结果。", aliases=("发现",)),
+    Concept("FIN:DataGap", "数据缺口",
+            "应有而缺失的数据；明确说缺，不用估算填。", parent="FIN:Finding",
+            aliases=("缺口",)),
+    Concept("FIN:BoundaryNote", "守界说明",
+            "说明某个结论的能力边界（例如「服务端未计算该差额」）。",
+            parent="FIN:Finding", aliases=("边界说明",)),
+)
+
+# --------------------------------------------------------------------------- #
+# 对象属性（关系）
+# --------------------------------------------------------------------------- #
+OBJECT_PROPERTIES: tuple[ObjectProperty, ...] = (
+    # 归属
+    ObjectProperty("FIN:belongsToTask", "属于任务",
+                   "对象归属哪一个核验任务；跨任务引用必须被拒绝。",
+                   domain=("FIN:Disclosure", "FIN:Measure", "FIN:Claim",
+                           "FIN:RiskSignal", "FIN:Event", "FIN:Finding"),
+                   range=("FIN:ReviewTask",), functional=True),
+    ObjectProperty("FIN:reportsOn", "核验对象为",
+                   "任务针对哪个发行主体。", domain=("FIN:ReviewTask",),
+                   range=("FIN:Issuer",), functional=True),
+    ObjectProperty("FIN:coversPeriod", "覆盖期间",
+                   "任务/披露/计量覆盖哪个期间。",
+                   domain=("FIN:ReviewTask", "FIN:Disclosure", "FIN:Measure"),
+                   range=("FIN:Period",)),
+    # 主体与证券
+    ObjectProperty("FIN:hasIssuer", "发行主体为",
+                   "证券或披露文件属于哪个发行主体。",
+                   domain=("FIN:Listing", "FIN:DisclosureDocument"),
+                   range=("FIN:Issuer",), inverse="FIN:listedUnder", functional=True),
+    ObjectProperty("FIN:listedUnder", "对应证券",
+                   "发行主体在哪个证券身份下交易。", domain=("FIN:Issuer",),
+                   range=("FIN:Listing",), inverse="FIN:hasIssuer", functional=True),
+    # 文档内部结构
+    ObjectProperty("FIN:containsEvidence", "包含证据",
+                   "披露文件包含哪些原文证据片段。",
+                   domain=("FIN:DisclosureDocument",), range=("FIN:Evidence",),
+                   inverse="FIN:evidencedBy"),
+    ObjectProperty("FIN:evidencedBy", "据以取证",
+                   "证据片段取自哪份披露文件。", domain=("FIN:Evidence",),
+                   range=("FIN:DisclosureDocument",), inverse="FIN:containsEvidence",
+                   functional=True),
+    ObjectProperty("FIN:backedBy", "依据原文",
+                   "数值事实依据哪段原文；这是「数字有来路」的最小链路。",
+                   domain=("FIN:NumericFact",), range=("FIN:Evidence",),
+                   inverse="FIN:backs"),
+    ObjectProperty("FIN:backs", "作为依据",
+                   "这段原文支撑了哪些数值事实。", domain=("FIN:Evidence",),
+                   range=("FIN:NumericFact",), inverse="FIN:backedBy"),
+    ObjectProperty("FIN:belongsToStatement", "所属报表",
+                   "报表行项目属于哪张报表。", domain=("FIN:StatementLineItem",),
+                   range=("FIN:Statement",), functional=True),
+    ObjectProperty("FIN:supersedes", "取代",
+                   "新版披露文件取代旧版；旧版仍保留可查。",
+                   domain=("FIN:DisclosureDocument",), range=("FIN:DisclosureDocument",),
+                   functional=True),
+    # 计量的口径
+    ObjectProperty("FIN:aboutMetric", "对应指标",
+                   "数值事实说的是哪个指标。",
+                   domain=("FIN:NumericFact", "FIN:Assumption"), range=("FIN:Metric",),
+                   functional=True),
+    ObjectProperty("FIN:measuredFor", "计量主体",
+                   "这个计量是算在哪个主体头上的（合并/母公司在此区分）。",
+                   domain=("FIN:Measure",), range=("FIN:Entity",), functional=True),
+    ObjectProperty("FIN:appliesToPeriod", "适用期间",
+                   "这个计量对应的期间。", domain=("FIN:Measure",),
+                   range=("FIN:Period",), functional=True),
+    ObjectProperty("FIN:derivedFrom", "源自",
+                   "计算值的输入来自哪些数值或假设；这是「翻得回原文」的链路。",
+                   domain=("FIN:DerivedValue",),
+                   range=("FIN:NumericFact", "FIN:Assumption")),
+    # 结论
+    ObjectProperty("FIN:asserts", "断言对象",
+                   "结论断言的是哪个计量。", domain=("FIN:Claim",),
+                   range=("FIN:Measure",)),
+    ObjectProperty("FIN:cites", "引用",
+                   "结论引用了哪些计量或证据。", domain=("FIN:Claim",),
+                   range=("FIN:Measure", "FIN:Evidence")),
+    ObjectProperty("FIN:contradicts", "与…矛盾",
+                   "两条结论互相排斥；对称关系。", domain=("FIN:Claim",),
+                   range=("FIN:Claim",), inverse="FIN:contradicts"),
+    ObjectProperty("FIN:supports", "支持",
+                   "一条结论为另一条提供支持。", domain=("FIN:Claim",),
+                   range=("FIN:Claim",), inverse="FIN:supportedBy"),
+    ObjectProperty("FIN:supportedBy", "被…支持",
+                   "这条结论由哪些结论支撑。", domain=("FIN:Claim",),
+                   range=("FIN:Claim",), inverse="FIN:supports"),
+    ObjectProperty("FIN:raises", "提出",
+                   "结论提出了哪个风险信号。", domain=("FIN:Claim",),
+                   range=("FIN:RiskSignal",)),
+    ObjectProperty("FIN:signalAbout", "信号指向",
+                   "风险信号指向哪个计量/主体/事件/结论。",
+                   domain=("FIN:RiskSignal",),
+                   range=("FIN:Measure", "FIN:Entity", "FIN:Event", "FIN:Claim")),
+    ObjectProperty("FIN:backedByEvidence", "信号依据",
+                   "风险信号依据哪段原文。", domain=("FIN:RiskSignal",),
+                   range=("FIN:Evidence",)),
+    # 事件之间的时间与因果
+    ObjectProperty("FIN:causes", "导致",
+                   "一个事件导致另一个事件；方向由原因指向结果。",
+                   domain=("FIN:Event",), range=("FIN:Event",),
+                   inverse="FIN:causedBy"),
+    ObjectProperty("FIN:causedBy", "由…导致",
+                   "这个事件由哪个事件引起。", domain=("FIN:Event",),
+                   range=("FIN:Event",), inverse="FIN:causes"),
+    ObjectProperty("FIN:precedes", "先于",
+                   "时间上先发生；只表达顺序，不表达因果。",
+                   domain=("FIN:Event",), range=("FIN:Event",),
+                   inverse="FIN:follows"),
+    ObjectProperty("FIN:follows", "后于",
+                   "时间上后发生；只表达顺序，不表达因果。",
+                   domain=("FIN:Event",), range=("FIN:Event",),
+                   inverse="FIN:precedes"),
+    ObjectProperty("FIN:partOf", "组成",
+                   "事件/发现/行项目是更大结构的组成部分。",
+                   domain=("FIN:Event", "FIN:Finding", "FIN:StatementLineItem"),
+                   range=("FIN:Event", "FIN:Disclosure"), inverse="FIN:hasPart"),
+    ObjectProperty("FIN:hasPart", "包含部分",
+                   "更大结构包含哪些部分。",
+                   domain=("FIN:Event", "FIN:Disclosure"),
+                   range=("FIN:Event", "FIN:Finding", "FIN:StatementLineItem"),
+                   inverse="FIN:partOf"),
+    ObjectProperty("FIN:affects", "影响",
+                   "事件影响哪个计量/主体/证券。", domain=("FIN:Event",),
+                   range=("FIN:Measure", "FIN:Entity", "FIN:Listing"),
+                   inverse="FIN:affectedBy"),
+    ObjectProperty("FIN:affectedBy", "受…影响",
+                   "这个计量/主体受哪些事件影响。",
+                   domain=("FIN:Measure", "FIN:Entity", "FIN:Listing"),
+                   range=("FIN:Event",), inverse="FIN:affects"),
+    # 合同 → 义务 → 事件
+    ObjectProperty("FIN:createsObligation", "产生义务",
+                   "合同产生了哪些义务。", domain=("FIN:Contract",),
+                   range=("FIN:Obligation",), inverse="FIN:createdByContract"),
+    ObjectProperty("FIN:createdByContract", "据合同产生",
+                   "这项义务出自哪份合同。", domain=("FIN:Obligation",),
+                   range=("FIN:Contract",), inverse="FIN:createsObligation",
+                   functional=True),
+    ObjectProperty("FIN:triggers", "触发",
+                   "义务被触发后产生了哪个事件。", domain=("FIN:Obligation",),
+                   range=("FIN:Event",), inverse="FIN:triggeredBy"),
+    ObjectProperty("FIN:triggeredBy", "由…触发",
+                   "这个事件由哪项义务触发。", domain=("FIN:Event",),
+                   range=("FIN:Obligation",), inverse="FIN:triggers"),
+    ObjectProperty("FIN:contractParty", "合同当事方",
+                   "合同的当事主体。", domain=("FIN:Contract",),
+                   range=("FIN:Entity",)),
+    # 同一性
+    ObjectProperty("FIN:sameAs", "同一对象",
+                   "跨文档指向同一个真实对象；只是对齐，不合并数据。",
+                   domain=("FIN:Entity", "FIN:Issuer", "FIN:Listing"),
+                   range=("FIN:Entity", "FIN:Issuer", "FIN:Listing"),
+                   inverse="FIN:sameAs"),
+    # 核验发现
+    ObjectProperty("FIN:hasFinding", "产出发现",
+                   "任务产出了哪些核验发现。", domain=("FIN:ReviewTask",),
+                   range=("FIN:Finding",), inverse="FIN:foundIn"),
+    ObjectProperty("FIN:foundIn", "出现在",
+                   "这个发现在哪个任务中出现。", domain=("FIN:Finding",),
+                   range=("FIN:ReviewTask",), inverse="FIN:hasFinding", functional=True),
+    ObjectProperty("FIN:aboutObject", "针对对象",
+                   "发现针对哪个计量/结论/披露/事件。", domain=("FIN:Finding",),
+                   range=("FIN:Measure", "FIN:Claim", "FIN:Disclosure", "FIN:Event")),
+)
+
+# --------------------------------------------------------------------------- #
+# 数据属性（字面量槽位）
+# --------------------------------------------------------------------------- #
+DATA_PROPERTIES: tuple[DataProperty, ...] = (
+    DataProperty("FIN:taskType", "任务类型", "财报核验/投研等任务种类。",
+                 domain=("FIN:ReviewTask",), datatype="string", required=True),
+    DataProperty("FIN:value", "数值", "标准化后的十进制数值。",
+                 domain=("FIN:NumericFact",), datatype="decimal"),
+    DataProperty("FIN:unitCode", "计量单位码",
+                 "受控单位码（CNY / CNY_THOUSAND / PCT / PP 等），来自 enums.UnitCode。",
+                 domain=("FIN:Measure",), datatype="string"),
+    DataProperty("FIN:currency", "币种", "金额型计量的币种。",
+                 domain=("FIN:Measure",), datatype="string"),
+    DataProperty("FIN:literal", "原文照抄", "数值在原文中的书写形式。",
+                 domain=("FIN:NumericFact",), datatype="string"),
+    DataProperty("FIN:occurrence", "出现序号",
+                 "同一字面量在原文中出现多次时的 0 基序号。",
+                 domain=("FIN:NumericFact",), datatype="integer"),
+    DataProperty("FIN:periodStart", "期间起点", "期间开始的日期。",
+                 domain=("FIN:Period",), datatype="date", required=True),
+    DataProperty("FIN:periodEnd", "期间终点", "期间结束的日期。",
+                 domain=("FIN:Period",), datatype="date", required=True),
+    DataProperty("FIN:periodType", "期间类型",
+                 "instant / duration_ytd / duration_q。",
+                 domain=("FIN:Period",), datatype="string", required=True),
+    DataProperty("FIN:basis", "合并口径", "consolidated / parent。",
+                 domain=("FIN:Measure",), datatype="string"),
+    DataProperty("FIN:adjustment", "调整口径", "before / after / na。",
+                 domain=("FIN:Measure",), datatype="string"),
+    DataProperty("FIN:fieldCode", "指标代码", "指标在规格里的稳定代码。",
+                 domain=("FIN:Metric",), datatype="string", required=True),
+    DataProperty("FIN:claimType", "结论类型", "numeric / consistency / qualitative。",
+                 domain=("FIN:Claim",), datatype="string"),
+    DataProperty("FIN:claimText", "结论正文", "结论的完整文字。",
+                 domain=("FIN:Claim",), datatype="text", required=True),
+    DataProperty("FIN:reviewState", "复核状态",
+                 "pending / accepted / questioned / rejected / stale。",
+                 domain=("FIN:Claim",), datatype="string"),
+    DataProperty("FIN:supportStatus", "支撑状态",
+                 "supported / partial / unsupported / no_evidence。",
+                 domain=("FIN:Claim",), datatype="string"),
+    DataProperty("FIN:severity", "严重程度", "风险信号的展示级别。",
+                 domain=("FIN:RiskSignal",), datatype="string"),
+    DataProperty("FIN:signalStatus", "信号状态", "风险信号的当前处置状态。",
+                 domain=("FIN:RiskSignal",), datatype="string"),
+    DataProperty("FIN:page", "页码", "证据在披露文件中的页码。",
+                 domain=("FIN:Evidence",), datatype="integer"),
+    DataProperty("FIN:quote", "引文", "证据原文片段。",
+                 domain=("FIN:Evidence",), datatype="text", required=True),
+    DataProperty("FIN:quoteSha256", "引文哈希", "引文的 SHA256，用于字节级回溯。",
+                 domain=("FIN:Evidence",), datatype="string", required=True),
+    DataProperty("FIN:fileSha256", "文件哈希", "披露文件内容的 SHA256。",
+                 domain=("FIN:DisclosureDocument",), datatype="string"),
+    DataProperty("FIN:pageCount", "页数", "披露文件总页数。",
+                 domain=("FIN:DisclosureDocument",), datatype="integer"),
+    DataProperty("FIN:disclosureAt", "披露时间", "公告发布的时间。",
+                 domain=("FIN:DisclosureDocument",), datatype="datetime"),
+    DataProperty("FIN:parseStatus", "解析状态", "ok / partial / failed。",
+                 domain=("FIN:DisclosureDocument",), datatype="string"),
+    DataProperty("FIN:lineLabel", "行项目名称", "报表行的原文名称。",
+                 domain=("FIN:StatementLineItem",), datatype="string"),
+    DataProperty("FIN:lineSequence", "行序", "行项目在报表中的出现顺序。",
+                 domain=("FIN:StatementLineItem",), datatype="integer"),
+    DataProperty("FIN:eventDate", "事件日期", "事件发生的日期。",
+                 domain=("FIN:Event",), datatype="date"),
+    DataProperty("FIN:eventKind", "事件种类", "公司/会计/市场事件的具体子类。",
+                 domain=("FIN:Event",), datatype="string"),
+    DataProperty("FIN:contractTerm", "合同条款摘要", "合同关键条款的摘要文字。",
+                 domain=("FIN:Contract",), datatype="string"),
+    DataProperty("FIN:effectiveFrom", "生效日", "合同生效日期。",
+                 domain=("FIN:Contract",), datatype="date"),
+    DataProperty("FIN:effectiveTo", "到期日", "合同到期日期。",
+                 domain=("FIN:Contract",), datatype="date"),
+    DataProperty("FIN:findingStatus", "发现状态", "open / closed / noted。",
+                 domain=("FIN:Finding",), datatype="string"),
+    DataProperty("FIN:findingDetail", "发现详情", "发现的完整说明。",
+                 domain=("FIN:Finding",), datatype="text"),
+    DataProperty("FIN:assumedValue", "假设数值", "分析假设使用的取值。",
+                 domain=("FIN:Assumption",), datatype="decimal"),
+    DataProperty("FIN:assumptionReason", "假设理由", "为什么做这个假设。",
+                 domain=("FIN:Assumption",), datatype="text"),
+)
+
+# --------------------------------------------------------------------------- #
+# 基数约束：只登记产品会**依赖**的那几条，不做全量约束
+# --------------------------------------------------------------------------- #
+CARDINALITY: tuple[tuple[str, str, str, int], ...] = (
+    ("FIN:reportsOn", "FIN:ReviewTask", "max", 1),
+    ("FIN:hasIssuer", "FIN:Listing", "max", 1),
+    ("FIN:hasIssuer", "FIN:DisclosureDocument", "max", 1),
+    ("FIN:aboutMetric", "FIN:NumericFact", "max", 1),
+    ("FIN:measuredFor", "FIN:Measure", "max", 1),
+    ("FIN:appliesToPeriod", "FIN:Measure", "max", 1),
+    ("FIN:belongsToStatement", "FIN:StatementLineItem", "max", 1),
+    ("FIN:supersedes", "FIN:DisclosureDocument", "max", 1),
+    ("FIN:evidencedBy", "FIN:Evidence", "max", 1),
+)
+
+NOTES: tuple[str, ...] = (
+    "本目录是手工维护的小本体，不声称覆盖整个金融域。",
+    "规范名唯一：一个概念只有一个 label，别名只用于把别的写法归一到它。",
+    "同一别名指向两个概念时，导入即报错，不做就近归并。",
+    "本体不产生事实、不计算数值；它只回答是什么、和什么有关系、该怎么称呼。",
+)
+
+
+def ontology() -> Ontology:
+    return _build(version=VERSION, concepts=CONCEPTS,
+                  object_properties=OBJECT_PROPERTIES,
+                  data_properties=DATA_PROPERTIES,
+                  cardinality=CARDINALITY, notes=NOTES)
+
+
+#: 进程内单例：构造时已全量校验（不合法会直接抛 `OntologyError`）。
+ONTOLOGY: Ontology = ontology()

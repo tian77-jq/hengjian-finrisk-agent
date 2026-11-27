@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="finrisk-token" content="__FINRISK_TOKEN__">
+<title>衡鉴 · 工作流 · 每一步是谁在算</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .f-hero { padding: 26px 20px 16px; background:
+    radial-gradient(1200px 220px at 20% -40%, var(--accent-soft) 0%, transparent 70%), var(--panel);
+    border-bottom: 1px solid var(--line); }
+  .f-hero h1 { margin: 0 0 6px; font-size: 23px; letter-spacing: .01em; }
+  .f-hero h1 em { font-style: normal; color: var(--accent); }
+  .f-hero p { margin: 0; color: var(--muted); max-width: 760px; }
+  .f-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .f-links a, .f-links span { font-size: 12px; }
+  .w-chip { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+    font-size: 12px; color: var(--muted); background: var(--bg);
+    text-decoration: none; display: inline-block; }
+  .w-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  .f-wrap { display: grid; grid-template-columns: 300px 1fr; gap: 16px;
+    padding: 16px 20px 48px; align-items: start; }
+  @media (max-width: 1040px) { .f-wrap { grid-template-columns: 1fr; } }
+  .f-card { background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px; }
+  .f-card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); margin: 0 0 10px; }
+  .f-card + .f-card { margin-top: 14px; }
+
+  .f-task { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+    background: var(--bg); font-size: 13px; cursor: pointer; margin-bottom: 6px; }
+  .f-task.active { border-color: var(--accent); background: var(--accent-soft); }
+  .f-task .tid { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .f-meta { font-size: 12px; color: var(--muted); line-height: 1.8; }
+  .f-meta b { color: var(--text); font-weight: 600; }
+
+  .f-opt { display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px;
+    margin-bottom: 8px; color: var(--text); }
+  .f-opt input { margin-top: 2px; }
+  .f-opt small { display: block; color: var(--muted); font-size: 11.5px; }
+
+  button.f-btn { border: 1px solid var(--line); background: var(--panel);
+    border-radius: 7px; padding: 7px 12px; font: inherit; font-size: 13px;
+    cursor: pointer; color: var(--text); }
+  button.f-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.f-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .f-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .f-tab { border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+    padding: 5px 12px; font-size: 12.5px; cursor: pointer; color: var(--muted); }
+  .f-tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .f-tab .n { font-family: var(--mono); font-size: 11px; opacity: .8; }
+
+  .f-chain { display: flex; flex-direction: column; gap: 8px; }
+  .f-step { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px;
+    background: var(--panel); display: grid;
+    grid-template-columns: 46px 1fr auto; gap: 10px; align-items: start; }
+  .f-step .seq { font-family: var(--mono); font-size: 12px; color: var(--muted);
+    padding-top: 2px; }
+  .f-step .sid { font-family: var(--mono); font-size: 12px; }
+  .f-step .nm { font-weight: 600; margin-right: 6px; }
+  .f-step .why { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .f-step .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+
+  .tag { font-size: 11px; border-radius: 999px; padding: 1px 8px;
+    border: 1px solid var(--line); color: var(--muted); background: var(--bg); }
+  .tag.n { border-color: #c7d7f5; background: var(--accent-soft); color: var(--accent); }
+  .tag.ok { border-color: #b7dfc4; background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { border-color: #f0d3a0; background: var(--warn-soft); color: var(--warn); }
+  .tag.bad { border-color: #f3c2bd; background: var(--danger-soft); color: var(--danger); }
+  .tag.mode { border-style: dashed; }
+  .tag.opt { border-color: #d8c7f0; background: #f4eefb; color: #6b3fa0; }
+
+  .f-run { margin-bottom: 14px; }
+  .f-run h3 { font-size: 13px; margin: 0 0 8px; }
+  .f-step.done-ok { border-color: #b7dfc4; }
+  .f-step.done-fail { border-color: #f3c2bd; background: var(--danger-soft); }
+  .f-step.done-skip { opacity: .75; }
+  .f-out { margin-top: 6px; font-family: var(--mono); font-size: 11.5px;
+    color: var(--muted); white-space: pre-wrap; word-break: break-word;
+    max-height: 120px; overflow: auto; }
+
+  .f-cover { display: grid; grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
+    gap: 8px; }
+  .f-cv { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+    background: var(--bg); font-size: 12px; }
+  .f-cv .t { font-weight: 600; margin-bottom: 2px; }
+  .f-cv .s { color: var(--muted); font-size: 11.5px; }
+
+  .f-note { font-size: 12px; color: var(--muted); line-height: 1.75; }
+  .f-note b { color: var(--text); }
+  .f-empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
+  .f-err { border: 1px solid #f3c2bd; background: var(--danger-soft);
+    color: var(--danger); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><strong>衡鉴</strong>
+    <span class="sub">工作流 · 每条链的每一步都是可查的代码</span></div>
+  <div class="badges">
+    <span class="pill" id="pill-mode">工作区</span>
+    <span class="pill" id="pill-skills">技能</span>
+    <a class="pill" href="/">回工作台</a>
+  </div>
+</div>
+
+<div class="f-hero">
+  <h1>四条链，<em>同一个骨架</em></h1>
+  <p>每条链按已提交的 N1–N7 排列：谁校验输入、谁取文件、谁算数、谁只写话、谁核验、谁签字。
+     页面上标的是<strong>代码侧事实</strong>——这一步是确定性执行体还是模型节点，绑定没绑定本体，
+     有没有执行体，都不靠说明书。</p>
+  <div class="f-links">
+    <a class="w-chip" href="/">财报核验</a>
+    <a class="w-chip" href="/research">投研核对</a>
+    <a class="w-chip" href="/wealth">产品材料</a>
+    <a class="w-chip" href="/evidence">取证</a>
+    <a class="w-chip" href="/trust">信任页</a>
+  </div>
+</div>
+
+<div class="f-wrap">
+  <aside>
+    <section class="f-card">
+      <h2>当前任务</h2>
+      <div id="task-list"></div>
+      <div class="f-meta" id="task-meta" style="margin-top:8px">
+        页面不替你建任务：没有任务时，需要数据的链会以「缺输入」结束。
+      </div>
+    </section>
+
+    <section class="f-card">
+      <h2>运行选项</h2>
+      <label class="f-opt"><input type="checkbox" id="opt-confirm">
+        <span>允许写节点执行<small>交付导出是写操作，不勾选时计划会停在「待确认」</small></span></label>
+      <label class="f-opt"><input type="checkbox" id="opt-recalc">
+        <span>触发重算<small>会调 recalc 写库；默认只读已有计算结果</small></span></label>
+      <label class="f-opt"><input type="checkbox" id="opt-web">
+        <span>允许出网取证<small>只有查到问题才发外部请求；费用本系统观测不到</small></span></label>
+      <label class="f-opt"><span>检索问题（可选）<input id="opt-query" type="text" maxlength="128" placeholder="留空跳过辅助取证；出网仍需上方授权"></span></label>
+      <label class="f-opt"><input type="checkbox" id="opt-sample">
+        <span>用内置样例产品<small>只对理财链生效：用的是内置演示数据，不是你导入的材料</small></span></label>
+      <p class="f-meta" id="run-guard" role="status"></p>
+      <button class="f-btn primary" id="btn-run" disabled style="width:100%;margin-top:4px">运行当前链</button>
+    </section>
+
+    <section class="f-card">
+      <h2>N1–N7 覆盖</h2>
+      <div class="f-cover" id="cover"></div>
+    </section>
+
+    <section class="f-card">
+      <h2>边界</h2>
+      <div class="f-note">
+        覆盖只说明<strong>节点有没有执行体</strong>，不说明业务结论正确。<br>
+        「不适用」必须写理由，不能拿它盖住缺口。<br>
+        通过数不是质量分；真人逐条复核仍为 0 条。
+      </div>
+    </section>
+  </aside>
+
+  <main>
+    <div class="f-tabs" id="tabs"></div>
+    <!-- 运行结果放在链的上方：点完按钮结果就在眼前，不用往下翻 -->
+    <div class="f-run" id="run-panel" hidden></div>
+    <div id="chain"></div>
+  </main>
+</div>
+
+<script src="/static/workflow.js"></script>
+</body>
+</html>

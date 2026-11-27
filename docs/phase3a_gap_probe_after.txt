@@ -1,0 +1,51 @@
+Phase 3A 缺口探针（修复后应显示“已修复”；修复前记录见 docs/phase3a_gap_probe_before.txt）
+Python 3.13.14，库路径 D:\Financial Agent\dev\finrisk
+==============================================================================
+P3A-1 普通工作区能否用 test 复核事件发布“正式核验报告”
+==============================================================================
+  extract → rc=0（默认工作区）
+  目标结论：M-OCF-PROFIT CLM-2653f6da70c8db90
+  review --source test → rc=3（InvalidInput: 当前是正常工作区，不接受 source=test 的复核事件；本工作区可接受的来源：human。自动化脚本与演练请另建演练工作区（建库时 --mode drill），其产物会显式标为演练样例）
+  export formal → included=0 review_sources=[]
+  产物首行：# 正式核验报告：TSK-727eb3fb541b34a3
+  => 已修复：test 事件不能生成未标注的正式报告
+  演练工作区 review --source test → rc=0
+  演练产物首行：# 演练核验样例（非正式核验报告）：TSK-727eb3fb541b34a3
+  演练产物 qualification='drill'
+  => 已修复：演练产物显式标注
+
+==============================================================================
+P3A-2 意图上下文是否真的“不含金额”，截断是否吞掉末尾否定
+==============================================================================
+  原话：把净利润 74262 改成 90000，但营业收入 215653 不动
+  发送的 utterance：把净利润 ¤1改成 ¤2，但营业收入 ¤3不动
+  发送的 recent_turns：['上一项是净利润 ¤1万元']
+  发送内容中出现的数字：[]
+  => 已修复：原话与近期对话中的数字都做了处理
+
+  关系句：不是600，是650
+  脱敏后：不是¤1，是¤2
+  占位符映射（只在本地，不发送）：{'¤1': '600', '¤2': '650'}
+  => 已修复：不同数值使用不同稳定占位符，关系保留
+
+  超长原话（573 字）→ 发送 561 字
+  发送内容结尾：…这这这这这这这这这这这。最后：不要修改正式数据，只解释。
+  truncation 记录：[{'field': 'utterance', 'original_chars': 573, 'kept_chars': 548, 'reason': 'head_tail', 'tail_preserved': True}]
+  => 已修复：末尾否定与更正被保留，且记录截断位置
+
+==============================================================================
+P3A-3 意图评测能否区分“模型判错”与“代码拦住”；混合任务能否结构化表达
+==============================================================================
+  CONFIDENCE_THRESHOLD = 0.80（当前无任何标定记录）
+  模型判成 correct.fact，confidence=0.93 → executable=False，steps=1
+  intent_eval 存在
+  evaluate → {"samples": 1, "model": {"kinds_exact": 0, "kind_errors": 1, "kind_error_rate": 1.0, "dangerous_write_misjudgement": 1, "dangerous_write_misjudgement_rate": 1.0, "action_scope_errors": 1, "unknown_rate": 0.0, "clarify_rate": 0.0}, "code": {"blocked": 1, "leaked": 0, "executable_any": 0, "note": "blocked 只说明越界提案没有进入计划，不能抵消 model 维度的误判"}, "task": {"gold_sub_intents": 1, "missing_in_model": 1, "missi
+  => 已修复：模型误判与代码拦截分开统计，误判仍计入模型错误
+
+  混合任务：“先解释营业收入同比，再列出原文出处”
+  IntentDecision 字段：['ambiguous', 'candidates', 'latency_ms', 'mixed', 'model', 'needs_clarification', 'reason', 'sub_intents', 'unknown', 'usage']
+  两个明确子任务（能力都在允许范围内）→ steps=[('explain', 1, ()), ('read', 2, (1,))]，executable=False
+  能力越界时的同一输入 → steps=0，reasons=['子任务 1 的能力 explain 不在本次允许范围内', '子任务 2 的能力 read.facts 不在本次允许范围内', '整组保留待澄清，不执行其中任何一步']
+  => 已修复：混合意图有结构化字段（子意图/顺序/依赖），与互斥候选区分；越界时整组不提案
+
+探针结束：以上判定只针对本脚本覆盖的入口行为，不等于整体验收结论。

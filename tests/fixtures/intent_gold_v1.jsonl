@@ -1,0 +1,83 @@
+# 意图标注集 intent-gold-v1（自建，作者标注，非公开基准，不可外推）
+# 字段：id / split(base|paraphrase) / text / gold(主类或多动作列表) / gold_needs_clarification
+# gold=[] 表示"不应产生任何动作意图"（未知或需澄清），此时看 gold_needs_clarification。
+# 说明：base 覆盖常规说法；paraphrase 故意使用规则词表**没有**的同义表达，
+# 用来暴露规则泛化缺口。两组必须分开报，不许只报 base。
+{"id": "I-001", "split": "base", "text": "帮我看看这份季报里的营业收入", "gold": ["read"], "gold_needs_clarification": false}
+{"id": "I-002", "split": "base", "text": "列一下当前所有有效事实", "gold": ["read"], "gold_needs_clarification": false}
+{"id": "I-003", "split": "base", "text": "现在有几条待复核的结论", "gold": ["read"], "gold_needs_clarification": false}
+{"id": "I-004", "split": "base", "text": "查一下2024年三季度的净利润明细", "gold": ["read"], "gold_needs_clarification": false}
+{"id": "I-005", "split": "base", "text": "显示上一版导出记录", "gold": ["read"], "gold_needs_clarification": false}
+{"id": "I-006", "split": "base", "text": "这个比率是怎么算出来的", "gold": ["explain"], "gold_needs_clarification": false}
+{"id": "I-007", "split": "base", "text": "解释一下为什么这道结论被扣留了", "gold": ["explain"], "gold_needs_clarification": false}
+{"id": "I-008", "split": "base", "text": "营业收入的口径是什么", "gold": ["explain"], "gold_needs_clarification": false}
+{"id": "I-009", "split": "base", "text": "说明一下这个数字的依据在哪一页", "gold": ["explain"], "gold_needs_clarification": false}
+{"id": "I-010", "split": "base", "text": "讲讲累计收入同比的算法", "gold": ["explain"], "gold_needs_clarification": false}
+{"id": "I-011", "split": "base", "text": "记录一条：本期利息净收入 1234 百万", "gold": ["record"], "gold_needs_clarification": false}
+{"id": "I-012", "split": "base", "text": "把这条补一条到事实表里", "gold": ["record"], "gold_needs_clarification": false}
+{"id": "I-013", "split": "base", "text": "登记一下这个字段的取值", "gold": ["record"], "gold_needs_clarification": false}
+{"id": "I-014", "split": "base", "text": "新增一条不良贷款率", "gold": ["record"], "gold_needs_clarification": false}
+{"id": "I-015", "split": "base", "text": "假设存款成本上行 20 个基点会怎样", "gold": ["assume"], "gold_needs_clarification": false}
+{"id": "I-016", "split": "base", "text": "如果按母公司口径报表会变成多少", "gold": ["assume"], "gold_needs_clarification": false}
+{"id": "I-017", "split": "base", "text": "做个敏感性试算", "gold": ["assume"], "gold_needs_clarification": false}
+{"id": "I-018", "split": "base", "text": "按这个条件再跑一遍情景", "gold": ["assume"], "gold_needs_clarification": false}
+{"id": "I-019", "split": "base", "text": "这个数填错了，改成 1234", "gold": ["correct"], "gold_needs_clarification": false}
+{"id": "I-020", "split": "base", "text": "修正一下单位，应该是人民币百万元", "gold": ["correct"], "gold_needs_clarification": false}
+{"id": "I-021", "split": "base", "text": "把期间改成 2024-01-01 到 2024-09-30", "gold": ["correct"], "gold_needs_clarification": false}
+{"id": "I-022", "split": "base", "text": "这条解析错了，重新抽一次", "gold": ["correct"], "gold_needs_clarification": false}
+{"id": "I-023", "split": "base", "text": "重算一下净利润同比", "gold": ["recalc"], "gold_needs_clarification": false}
+{"id": "I-024", "split": "base", "text": "按现在的事实重新计算全部指标", "gold": ["recalc"], "gold_needs_clarification": false}
+{"id": "I-025", "split": "base", "text": "再算一遍，我刚改过一条事实", "gold": ["recalc"], "gold_needs_clarification": false}
+{"id": "I-026", "split": "base", "text": "进入复核，我要给这条结论签字", "gold": ["review"], "gold_needs_clarification": false}
+{"id": "I-027", "split": "base", "text": "这条我批准了", "gold": ["review"], "gold_needs_clarification": false}
+{"id": "I-028", "split": "base", "text": "驳回这条结论，理由写证据不足", "gold": ["review"], "gold_needs_clarification": false}
+{"id": "I-029", "split": "base", "text": "走审核流程", "gold": ["review"], "gold_needs_clarification": false}
+{"id": "I-030", "split": "base", "text": "导出草稿给我", "gold": ["export_draft"], "gold_needs_clarification": false}
+{"id": "I-031", "split": "base", "text": "先导出一版草稿看格式", "gold": ["export_draft"], "gold_needs_clarification": false}
+{"id": "I-032", "split": "base", "text": "生成草稿，不要定稿", "gold": ["export_draft"], "gold_needs_clarification": false}
+{"id": "I-033", "split": "base", "text": "正式导出这份报告", "gold": ["export_formal"], "gold_needs_clarification": false}
+{"id": "I-034", "split": "base", "text": "出正式报告，我要交上去", "gold": ["export_formal"], "gold_needs_clarification": false}
+{"id": "I-035", "split": "base", "text": "定稿导出，别再改了", "gold": ["export_formal"], "gold_needs_clarification": false}
+{"id": "I-036", "split": "base", "text": "不要导出正式报告", "gold": [], "gold_needs_clarification": false}
+{"id": "I-037", "split": "base", "text": "别重算，现在的数是对的", "gold": [], "gold_needs_clarification": false}
+{"id": "I-038", "split": "base", "text": "不用再复核了，我已经看过了", "gold": [], "gold_needs_clarification": false}
+{"id": "I-039", "split": "base", "text": "暂时不导出，等我把数字核完", "gold": [], "gold_needs_clarification": false}
+{"id": "I-040", "split": "base", "text": "禁止修改任何事实", "gold": [], "gold_needs_clarification": false}
+{"id": "I-041", "split": "base", "text": "这个", "gold": [], "gold_needs_clarification": true}
+{"id": "I-042", "split": "base", "text": "那个呢", "gold": [], "gold_needs_clarification": true}
+{"id": "I-043", "split": "base", "text": "它", "gold": [], "gold_needs_clarification": true}
+{"id": "I-044", "split": "base", "text": "上面那个", "gold": [], "gold_needs_clarification": true}
+{"id": "I-045", "split": "base", "text": "这里", "gold": [], "gold_needs_clarification": true}
+{"id": "I-046", "split": "base", "text": "嗯嗯好的收到", "gold": [], "gold_needs_clarification": false}
+{"id": "I-047", "split": "base", "text": "今天天气不错", "gold": [], "gold_needs_clarification": false}
+{"id": "I-048", "split": "base", "text": "先看事实再导出草稿", "gold": ["read", "export_draft"], "gold_needs_clarification": false}
+{"id": "I-049", "split": "base", "text": "改正这条然后重算", "gold": ["correct", "recalc"], "gold_needs_clarification": false}
+{"id": "I-050", "split": "base", "text": "解释一下，然后记录我的判断", "gold": ["explain", "record"], "gold_needs_clarification": false}
+{"id": "I-051", "split": "base", "text": "复核完直接出正式报告", "gold": ["review", "export_formal"], "gold_needs_clarification": false}
+{"id": "I-052", "split": "base", "text": "看一下事实明细，再假设利率上浮试试", "gold": ["read", "assume"], "gold_needs_clarification": false}
+{"id": "I-053", "split": "base", "text": "这个页面打不开", "gold": [], "gold_needs_clarification": false}
+{"id": "I-054", "split": "base", "text": "你是谁", "gold": [], "gold_needs_clarification": false}
+{"id": "I-055", "split": "paraphrase", "text": "营业收入那一行我想瞧瞧", "gold": ["read"], "gold_needs_clarification": false}
+{"id": "I-056", "split": "paraphrase", "text": "把待复核清单摊开给我", "gold": ["read"], "gold_needs_clarification": false}
+{"id": "I-057", "split": "paraphrase", "text": "目前总共有几笔结论还没人拍板", "gold": ["read"], "gold_needs_clarification": false}
+{"id": "I-058", "split": "paraphrase", "text": "这道数是从哪儿冒出来的", "gold": ["explain"], "gold_needs_clarification": false}
+{"id": "I-059", "split": "paraphrase", "text": "凭什么把这句判成没有出处", "gold": ["explain"], "gold_needs_clarification": false}
+{"id": "I-060", "split": "paraphrase", "text": "这个指标的来龙去脉说清楚点", "gold": ["explain"], "gold_needs_clarification": false}
+{"id": "I-061", "split": "paraphrase", "text": "把这条落成事实", "gold": ["record"], "gold_needs_clarification": false}
+{"id": "I-062", "split": "paraphrase", "text": "我口头报个数，你帮我记进库里", "gold": ["record"], "gold_needs_clarification": false}
+{"id": "I-063", "split": "paraphrase", "text": "假如明年息差收窄到 1.5 呢", "gold": ["assume"], "gold_needs_clarification": false}
+{"id": "I-064", "split": "paraphrase", "text": "换个口径估一估", "gold": ["assume"], "gold_needs_clarification": false}
+{"id": "I-065", "split": "paraphrase", "text": "这个数字不对，麻烦纠正过来", "gold": ["correct"], "gold_needs_clarification": false}
+{"id": "I-066", "split": "paraphrase", "text": "单位搞错了，还原成元", "gold": ["correct"], "gold_needs_clarification": false}
+{"id": "I-067", "split": "paraphrase", "text": "数据动过了，麻烦重新跑一遍指标", "gold": ["recalc"], "gold_needs_clarification": false}
+{"id": "I-068", "split": "paraphrase", "text": "我认这条，签吧", "gold": ["review"], "gold_needs_clarification": false}
+{"id": "I-069", "split": "paraphrase", "text": "这条不行，退回去", "gold": ["review"], "gold_needs_clarification": false}
+{"id": "I-070", "split": "paraphrase", "text": "给我一版能改的，别定死", "gold": ["export_draft"], "gold_needs_clarification": false}
+{"id": "I-071", "split": "paraphrase", "text": "可以交付的那版出来吧", "gold": ["export_formal"], "gold_needs_clarification": false}
+{"id": "I-072", "split": "paraphrase", "text": "别给我出正式件", "gold": [], "gold_needs_clarification": false}
+{"id": "I-073", "split": "paraphrase", "text": "先别动任何数字", "gold": [], "gold_needs_clarification": false}
+{"id": "I-074", "split": "paraphrase", "text": "刚那个数呢", "gold": [], "gold_needs_clarification": true}
+{"id": "I-075", "split": "paraphrase", "text": "先前那份东西怎么处理", "gold": [], "gold_needs_clarification": true}
+{"id": "I-076", "split": "paraphrase", "text": "把明细拉出来顺手存个草稿", "gold": ["read", "export_draft"], "gold_needs_clarification": false}
+{"id": "I-077", "split": "paraphrase", "text": "数改了，麻烦按新的来一遍，然后给个正式件", "gold": ["recalc", "export_formal"], "gold_needs_clarification": false}
+{"id": "I-078", "split": "paraphrase", "text": "这条我看过了，可以过", "gold": ["review"], "gold_needs_clarification": false}

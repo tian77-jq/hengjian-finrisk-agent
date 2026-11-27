@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="finrisk-token" content="__FINRISK_TOKEN__">
+<title>投研资料工作台 · Financial Agent</title><link rel="stylesheet" href="/static/app.css">
+<style>body{padding:24px;max-width:1200px;margin:auto}section{margin:20px 0;padding:18px;border:1px solid #8796a655;border-radius:8px}header,.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap}label{display:block;margin:8px 0}textarea{width:100%;min-height:72px}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #8796a655}button,select{padding:8px}#status{padding:12px;white-space:pre-wrap}input[type=file]{max-width:100%}.assertion{padding:12px;border-bottom:1px solid #8796a655}a{margin-right:12px}header.brandbar{display:flex;align-items:center;gap:12px;max-width:1200px;margin:auto;padding:10px 0 12px;border-bottom:1px solid #dbe6f2}header.brandbar .bm{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(140deg,#0f2c4a,#1b4f80 60%,#2b6ea8);color:#fff;font-weight:700;font-size:16px;box-shadow:0 3px 10px rgba(15,44,74,.24);flex:none}header.brandbar .bt{display:flex;flex-direction:column;line-height:1.22}header.brandbar .bt strong{font-size:15px;letter-spacing:.1em;color:#0f2c4a}header.brandbar .bt em{font-style:normal;font-size:11.5px;color:#5b6b7f}header.brandbar .bs{margin-left:auto;font-size:12px;color:#1e5f9e;letter-spacing:.12em;white-space:nowrap}header.brandbar .bk{font-size:12.5px;color:#1e5f9e;text-decoration:none;border:1px solid #d8e1ef;border-radius:999px;padding:6px 12px;background:#fff;white-space:nowrap;margin:0}header.brandbar .bk:hover{background:#eef4fb;border-color:#c3d8ec}@media(max-width:900px){header.brandbar .bs{display:none}}</style></head>
+<body><header class="brandbar"><span class="bm">衡</span><span class="bt"><strong>衡鉴</strong><em>投研资料工作台</em></span><span class="bs">数字有来路，结论有边界。</span><a class="bk" href="/">核验工作台</a><a class="bk" href="/web-search">资料检索</a><a class="bk" href="/trust">信任与边界</a></header>
+<p>限定验证范围：交通银行 2025 / 2026 年三季报，累计营业收入。逐项展示来源、口径与复核资格；不提供评级或买卖建议。</p>
+<p id="status" role="status" aria-live="polite">正在读取工作区</p>
+<section><h2>研究任务</h2><label>已有任务 <select id="tasks"><option value="">请选择</option></select></label>
+<label>研究问题 <textarea id="question">比较交通银行两期累计营业收入，说明数据口径和证据缺口。</textarea></label>
+<label>资料截止日期 <input id="asof" type="date" value="2026-10-31"></label>
+<button id="create">新建两期收入研究</button><button id="refresh">刷新当前任务</button><p id="identity"></p></section>
+<section><h2>原始披露文件</h2><p>上传原始 PDF；每份小于 650KB。文件身份按限定样本封面规则核对，不能用文件名替代。</p>
+<label>报告期 <select id="year"><option>2025</option><option>2026</option></select></label>
+<label>原始 PDF <input id="pdf" type="file" accept="application/pdf,.pdf"></label><button id="import">导入所选报告</button><div id="documents"></div></section>
+<section><h2>跨期口径与代码计算</h2><button id="calculate">核对并计算收入同比</button><div id="comparison"></div><div id="claims"></div></section>
+<section><h2>模型研究说明</h2><p>模型基于范围内事实和代码结果生成；失败、截断、未核验内容分别显示。</p>
+<button id="generate">生成日常研究说明</button><pre id="answer"></pre><details><summary>完整模型原回答与核验记录（含未通过部分）</summary><pre id="raw"></pre></details><div id="assertions"></div>
+<label><input id="partial" type="checkbox">我已查看被隔离/不完整内容，按当前保留部分复核</label>
+<button id="review-explanation">按逐断言选择确认并纳入资料包</button></section>
+<section><h2>资料包预览与交付</h2><button id="preview">预览当前可纳入内容</button><button id="export" disabled>按已显示预览导出</button>
+<pre id="preview-data"></pre><div id="reports"></div></section>
+<script src="/static/research.js"></script></body></html>

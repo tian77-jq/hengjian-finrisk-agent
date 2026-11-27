@@ -1,0 +1,11 @@
+[project]
+name = "finrisk"
+version = "0.4.1-phase3b1"
+description = "财报核验与风险线索 Agent —— 确定性内核 + 本地 T6 工作台（领域/存储/计算/事务/抽取/复核/导出）"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::DeprecationWarning:finrisk.*"]

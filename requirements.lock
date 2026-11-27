@@ -1,0 +1,16 @@
+# finrisk Phase 1 —— 锁定的开发/测试依赖
+# 来源：dev/finrisk/.venv 内 `python -m pip freeze`（2026-11-06）
+# 说明：
+#   1) 运行时（src/finrisk）只用 Python 标准库：sqlite3 / decimal / hashlib / dataclasses /
+#      enum / json / re / pathlib / contextlib。没有第三方运行时依赖。
+#   2) 下面全部是测试期依赖，不随产品运行打包。
+#   3) 复现：见 README.md「从零复现」。
+
+pytest==9.2.0
+hypothesis==6.170.14
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.7.0
+Pygments==2.21.0
+colorama==0.4.6
+sortedcontainers==2.4.0

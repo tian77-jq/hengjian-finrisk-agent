@@ -1,0 +1,87 @@
+{
+  "run_id": "20261107T175733",
+  "task_id": "V2-EXECUTION-UPGRADE",
+  "parent_prompt": {
+    "file": "WORKBUDDY_EXECUTION_UPGRADE_V2_2026-11-07.md",
+    "sha256_64": "387f6db54629e52fa73d96552b18c4e99246fa43fd9a3c2aeaca2e09e574c958",
+    "sections": "A-H (协作规约 v2 增补)"
+  },
+  "prior_taskbooks": {
+    "phase4e": {
+      "file": "WORKBUDDY_PHASE4E_PROTOCOL_READINESS_2026-11-07.md",
+      "sha256_64": "de796cf9d9ded2cbd765b5baaabb9610d54ec0fde75d2dc3e1b2a81853013423"
+    },
+    "git_supplement": {
+      "file": "WORKBUDDY_GIT_SUPPLEMENT_2026-11-07.md",
+      "sha256_64": "70303b39c26840814f06d79bbf5f8b38203d4199c2427538d9a096f7ae1bd49f"
+    }
+  },
+  "git": {
+    "repo_root": "D:/Financial Agent",
+    "branch": "work/phase4e-protocol-readiness",
+    "base_commit": "c7f8f0d684d77d5a7788b01ec589af0da0714563",
+    "main_commit": "65ddbaf",
+    "dirty_before": false,
+    "remote": "none (no push)"
+  },
+  "round_scope": "协作规约 v2 增补（方法升级）；不改动产品源码；交付 3 个流程证据文件并小提交",
+  "all_changed_paths": [
+    {
+      "path": "dev/finrisk/docs/v2-execution-audit/run-20261107T175733/summary.md",
+      "status": "added",
+      "sha256_64": "92ed69eb4d9b4064f54700bc8cf298cb625c38933ddde1b05536f2f89e193996",
+      "interface_contract_impact": "无（流程文档）"
+    },
+    {
+      "path": "dev/finrisk/docs/v2-execution-audit/run-20261107T175733/changes.json",
+      "status": "added",
+      "sha256_64": "0c76eaff6ea552780c790da15d43ad03f27cb300a46a8c6e6df902bac4533df8",
+      "interface_contract_impact": "无（流程文档）"
+    },
+    {
+      "path": "dev/finrisk/docs/v2-execution-audit/run-20261107T175733/evidence.json",
+      "status": "added",
+      "sha256_64": "123ca768f03c7d191ed46145e21e6b7852a59d0017d60f21229c4f40f1ba2268",
+      "interface_contract_impact": "无（流程文档）"
+    }
+  ],
+  "all_untracked_candidates": {
+    "note": "本轮新增 3 文件均已在 all_changed_paths 列出；`git ls-files --others --exclude-standard` 在本轮写入前为 0（clean）。新增文件不在普通 `git diff` 中，必须用 status/others 或 `git add -n` 发现（见 summary §A.4）。",
+    "count_before_write": 0
+  },
+  "phase4e_committed_changes_reference": {
+    "note": "Phase 4E 产品源码变更已落盘于 prior 提交（HEAD c7f8f0d 包含）。本轮仅重验，不重做。下表为当前 HEAD 关键文件 sha256（前 16 位）供独立审查追溯。",
+    "files": {
+      "src/finrisk/providers.py": "b6d5051df73d4d33",
+      "src/finrisk/modeladapter.py": "bae4debfa1605a1e",
+      "src/finrisk/intent.py": "9dbbe0ddcef881f1",
+      "src/finrisk/routing.py": "45dbfcff1c3015d1",
+      "src/finrisk/actions.py": "16d83e782fab1a48",
+      "src/finrisk/cli.py": "12130abd005b0d79",
+      "src/finrisk/web/server.py": "f497979ad74c5183",
+      "src/finrisk/explain.py": "5eaeed6495b34fb6",
+      "tests/unit/test_phase4e_provider_wire.py": "d6fc9ab4d217cf31",
+      "tests/integration/test_phase4e_intent_entry.py": "268cd3a08cb22a17",
+      "tests/integration/test_phase4e_budget_recovery.py": "4e089e7f742792db"
+    }
+  },
+  "contract_or_oracle_changes": {
+    "this_round": "无（本轮未改任何接口/契约/测试 expected）",
+    "phase4e_authorized": [
+      "Jev questions/answers 由 list 改为 question_id map（Phase 4E/T1 授权）",
+      "意图入口 actions.decide_intent + CLI/HTTP 接线（Phase 4E/T2 授权）",
+      "预算账本 O_TRUNC 直写改为 sqlite3 单事务 v3（Phase 4E/T3 授权）",
+      "HY4 价目 12/18 改为 6/18 目录价（Phase 4E/T3 授权，保守按目录价）"
+    ]
+  },
+  "entry_chains_affected": [
+    "Jev 协议映射：ModelRequest.jev_questions(map) -> JevStateProvider 编码 -> _parse_answers(按ID) -> JevIntentDecider",
+    "意图入口：actions.decide_intent -> ctx.minimize() -> load_role_config -> 受限 Runtime -> JevIntentDecider -> record_decision(audit only)",
+    "预算 v3：BudgetLedger._read_write(BEGIN IMMEDIATE) -> reserve(uuid)/settle(settled 幂等) -> 角色独立计数"
+  ],
+  "verification": {
+    "current_rerun": "running_in_background (run-20261107T175733)",
+    "historical_prior_4e": "678 collected / 0 err / 0 fail / 364.77s",
+    "historical_4d": "644 passed / 380.99s (HISTORICAL_LOG, 不自动证明当前通过)"
+  }
+}

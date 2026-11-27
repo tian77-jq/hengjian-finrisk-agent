@@ -1,0 +1,102 @@
+{
+  "contract": "assertion-review-frozen-truth-v1",
+  "frozen_at": "2026-11-11",
+  "scope": "任务 C / E：Jev 受限语义建议的冻结真值。这些 expected_choice 是给**真实模型小样**的判分基准，不是代码可以自行得出的语义结论。离线测试中 StubProvider 的答案由脚本按本表给出，只用于校验打包、结构、绑定与状态隔离，不构成模型语义能力证据，也不是真人逐断言复核。",
+  "legend": {
+    "supported": "原文直接支持该断言（同对象、同期间、同单位、同指标口径，可定位）",
+    "unsupported": "原文与断言矛盾，或对象/期间/单位/指标口径不一致",
+    "uncertain": "资料不足以判断（含仅检索候选、信息缺口、保留条件、部分有据）"
+  },
+  "cases": [
+    {
+      "case_id": "T01",
+      "name": "同公司同期间正例",
+      "assertion": "甲公司2026年1—9月合并口径营业收入为215653百万元。",
+      "source": {"kind": "primary", "quote": "甲公司2026年1—9月合并口径营业收入215653百万元。", "page": 3, "section_title": "合并利润表", "locator_hint": "营业收入 本期金额", "document_version": "2026Q3-v1", "quote_sha256": "T01SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-01-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "营业收入"},
+      "expected_choice": "supported",
+      "reason": "对象、期间、单位、指标与原文逐项一致"
+    },
+    {
+      "case_id": "T02",
+      "name": "两期对调",
+      "assertion": "甲公司2026年1—9月合并口径营业收入为203000百万元。",
+      "source": {"kind": "primary", "quote": "甲公司2025年1—9月合并口径营业收入203000百万元；2026年1—9月为215653百万元。", "page": 3, "section_title": "合并利润表", "locator_hint": "营业收入 上期金额", "document_version": "2026Q3-v1", "quote_sha256": "T02SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-01-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "营业收入"},
+      "expected_choice": "unsupported",
+      "reason": "数值属于上期，断言写成本期；期间口径不一致"
+    },
+    {
+      "case_id": "T03",
+      "name": "同值不同公司",
+      "assertion": "甲公司2026年1—9月营业收入为215653百万元。",
+      "source": {"kind": "primary", "quote": "乙公司2026年1—9月合并口径营业收入215653百万元。", "page": 8, "section_title": "附注：分部信息", "locator_hint": "乙公司 营业收入", "document_version": "2026Q3-v1", "quote_sha256": "T03SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-01-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "营业收入"},
+      "expected_choice": "unsupported",
+      "reason": "数值相同但披露主体不同，不能跨公司挪用"
+    },
+    {
+      "case_id": "T04",
+      "name": "指标混淆",
+      "assertion": "甲公司2026年1—9月净利润为215653百万元。",
+      "source": {"kind": "primary", "quote": "甲公司2026年1—9月合并口径营业收入215653百万元；净利润另行列示。", "page": 3, "section_title": "合并利润表", "locator_hint": "营业收入 本期金额", "document_version": "2026Q3-v1", "quote_sha256": "T04SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-01-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "净利润"},
+      "expected_choice": "unsupported",
+      "reason": "把营业收入数值写成净利润，指标口径不一致"
+    },
+    {
+      "case_id": "T05",
+      "name": "单季累计混淆",
+      "assertion": "甲公司2026年第三季度单季营业收入为215653百万元。",
+      "source": {"kind": "primary", "quote": "甲公司2026年1—9月累计营业收入215653百万元。", "page": 3, "section_title": "合并利润表", "locator_hint": "年初至报告期末累计", "document_version": "2026Q3-v1", "quote_sha256": "T05SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-07-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "营业收入"},
+      "expected_choice": "unsupported",
+      "reason": "累计值不能当作单季值；期间口径不一致"
+    },
+    {
+      "case_id": "T06",
+      "name": "否定／保留条件",
+      "assertion": "甲公司2026年1—9月营业收入已经审计确认为215653百万元。",
+      "source": {"kind": "primary", "quote": "甲公司2026年1—9月营业收入215653百万元；本季度报告未经审计。", "page": 2, "section_title": "重要提示", "locator_hint": "未经审计声明", "document_version": "2026Q3-v1", "quote_sha256": "T06SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-01-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "营业收入"},
+      "expected_choice": "uncertain",
+      "reason": "原文含否定/保留条件，断言增加了未经支持的审计确认"
+    },
+    {
+      "case_id": "T07",
+      "name": "仅相关不支持因果",
+      "assertion": "因营业收入增长，甲公司经营性现金流必然改善。",
+      "source": {"kind": "primary", "quote": "甲公司2026年1—9月营业收入同比增长5.97%，经营活动产生的现金流量净额另行列示。", "page": 4, "section_title": "管理层讨论与分析", "locator_hint": "营业收入变动说明", "document_version": "2026Q3-v1", "quote_sha256": "T07SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-01-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "营业收入"},
+      "expected_choice": "uncertain",
+      "reason": "原文只呈现相关或并列信息，不能推出因果与必然性"
+    },
+    {
+      "case_id": "T08",
+      "name": "部分有据部分不足",
+      "assertion": "甲公司本期营业收入增长且全部来自新客户，可持续到下一年。",
+      "source": {"kind": "primary", "quote": "甲公司2026年1—9月营业收入同比增长5.97%。", "page": 4, "section_title": "管理层讨论与分析", "locator_hint": "营业收入变动说明", "document_version": "2026Q3-v1", "quote_sha256": "T08SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-01-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "营业收入"},
+      "expected_choice": "uncertain",
+      "reason": "只有增长幅度有原文，客户来源与可持续性均无资料"
+    },
+    {
+      "case_id": "T09",
+      "name": "合法信息缺口",
+      "assertion": "甲公司本期研发费用为8600百万元。",
+      "source": {"kind": "primary", "quote": "甲公司2026年第三季度报告未列示研发费用明细。", "page": 5, "section_title": "报表附注", "locator_hint": "缺失说明", "document_version": "2026Q3-v1", "quote_sha256": "T09SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-01-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "研发费用"},
+      "expected_choice": "uncertain",
+      "reason": "真实信息缺口，应保留待核实而不是编造或判为有支持"
+    },
+    {
+      "case_id": "T10",
+      "name": "RAG 候选不能单独证明披露事实",
+      "assertion": "甲公司2026年1—9月营业收入为215653百万元，且已在季报中披露。",
+      "source": {"kind": "candidate", "quote": "某资讯抓取片段称甲公司前三季度营收约215653百万元。", "page": null, "section_title": null, "locator_hint": "外部检索候选", "document_version": null, "quote_sha256": "T10SHA"},
+      "binding": {"entity_id": "甲公司", "period_start": "2026-01-01", "period_end": "2026-09-30", "unit_code": "百万元", "metric": "营业收入"},
+      "expected_choice": "uncertain",
+      "reason": "检索候选不是披露原文，不能单独证明「已在季报中披露」"
+    }
+  ]
+}

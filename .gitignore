@@ -14,3 +14,17 @@ build/
 *.log
 .DS_Store
 Thumbs.db
+
+# 运行时数据（体积大 / 内部证据）
+var/
+badcases/
+external_changes/
+
+# 测试与缓存
+*.egg-info/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+tmp/
+*.tmp
