@@ -1,0 +1,48 @@
+=== 命令 ===
+.venv/Scripts/python.exe var/submission-v03/rollback_index.py
+=== 解释器 ===
+Python 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+=== 回滚前 ===
+canonical sha: 12f61f72825278f20c73b660367b7c697a1be1ada30f87d28d3f535ff4b47fd4
+active version: v1793974308694
+
+=== 回滚后 ===
+canonical sha: b9546603297da683aa39f871f7c7d8ed656a9dced83a750c43e7f320f72244ef
+pointer sha   : b9546603297da683aa39f871f7c7d8ed656a9dced83a750c43e7f320f72244ef
+manifest index_path: var\candidate\isolated-index\chunks.json
+历史版本目录数: 9
+
+ROLLBACK OK
+
+=== 回滚后健康 ===
+{
+  "path": "var\\candidate\\isolated-index\\chunks.json",
+  "exists": true,
+  "readable": true,
+  "current_file_hash": "b9546603297da683aa39f871f7c7d8ed656a9dced83a750c43e7f320f72244ef",
+  "version_bound": true,
+  "structural_check_executed": true,
+  "subprocess_success": true,
+  "response_legal": true,
+  "has_acceptable_candidate": true,
+  "recent_retrieval_success": true,
+  "details": {
+    "active_pointer": {
+      "version": "v1793972197730",
+      "index": "D:\\Financial Agent\\dev\\finrisk\\var\\candidate\\isolated-index\\.versions\\v1793972197730\\chunks.json",
+      "manifest": "D:\\Financial Agent\\dev\\finrisk\\var\\candidate\\isolated-index\\.versions\\v1793972197730\\chunks.manifest.json",
+      "index_sha256": "b9546603297da683aa39f871f7c7d8ed656a9dced83a750c43e7f320f72244ef",
+      "corpus_id": "finrisk-public-dev",
+      "corpus_version": "0.1.0",
+      "built_at": "2026-11-06T13:36:31+00:00",
+      "rollback_note": "Submission v0.3：本轮测试 fixture 重建索引导致活动版本漂移，回滚到用户已核对且 retrieval-run.json/回执/chain 日志一致的 v1793972197730；新版本目录保留不删除。"
+    },
+    "build_manifest_path": "var\\candidate\\isolated-index\\chunks.manifest.json",
+    "retrieval_receipt_path": "var\\candidate\\isolated-index\\chunks.retrieval-receipt.json",
+    "bm_hash_matches": true,
+    "ptr_hash_matches": true,
+    "bm_corpus_matches": true,
+    "ptr_corpus_matches": true,
+    "receipt_corpus_matches": true
+  }
+}

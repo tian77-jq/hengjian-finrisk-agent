@@ -1,0 +1,98 @@
+=== 宽松扫描（不含 ./ ../ 前缀的反引号含斜杠文本）===
+命中总数: 213
+
+=== 分类计数 ===
+  工程/包内路径文字说明: 59
+  普通文字（含空格）: 59
+  疑似文件引用（需单独核对）: 47
+  目录名文字（非链接）: 15
+  分数/成绩比例（如 23/23）: 13
+  其他文字/编号: 11
+  代码标识符/方法名: 6
+  命令片段: 3
+
+=== 其中「确实像可点开文件路径」的项（需人工/脚本单独判定）===
+数量: 78
+  [疑似] 00-CAPABILITY-REGISTER.md: src/finrisk/web/static/index.html
+  [疑似] 00-CAPABILITY-REGISTER.md: src/finrisk/web/server.py
+  [疑似] 00-CAPABILITY-REGISTER.md: static/index.html
+  [疑似] 00-CAPABILITY-REGISTER.md: docs/IntentDecision.md
+  [疑似] 00-CAPABILITY-REGISTER.md: tests/unit/test_evidence_comparison.py
+  [疑似] 00-CAPABILITY-REGISTER.md: dev/finrisk/var/submission-v03/pytest-collect-raw.txt
+  [疑似] 00-CAPABILITY-REGISTER.md: dev/finrisk/var/submission-v03/pytest-affected-raw.txt
+  [疑似] 00-CAPABILITY-REGISTER.md: dev/finrisk/var/submission-v03/browser-run-v03.log
+  [疑似] 01-RunnableAgent\build\README.md: tools/dev_path.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: docs/Phase3C.md
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: docs/corpus_manifest.json
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: src/finrisk/corpus.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: src/finrisk/devretrieval.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: tools/phase3a_browser_check.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: var/kb-dev-index/chunks.json
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: var/candidate/isolated-index/chunks.json
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: var/candidate/isolated-index/chunks.json
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: docs/corpus_manifest.json
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: src/finrisk/corpus.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: src/finrisk/devcorpus.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: src/finrisk/devretrieval.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: src/finrisk/cli.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: var/candidate/isolated-index/chunks.json
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: tools/phase3a_browser_check.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: tests/integration/test_devcorpus.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: tests/integration/test_corpus_contract.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: tests/unit/test_executor_nfail.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: var/candidate/search_docs.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: var/candidate/isolated-index/chunks.json
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: tests/unit/test_executor_nfail.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: AI-Knowledge-Base2/scripts/search_docs.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: AI-Knowledge-Base2/scripts/search_docs.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: var/candidate/isolated-index/chunks.json
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: tests/integration/test_devcorpus.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: tests/integration/test_corpus_contract.py
+  [疑似] 01-RunnableAgent\run-evidence\Phase3C.1-evidence-report.md: tests/unit/test_executor_nfail.py
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: dev/finrisk/var/candidate/isolated-index/retrieval-run.json
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: dev/finrisk/var/browser-check-runs/run-20261106-213225/browser_check.json
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: var/browser-check-runs/chain-213637.log
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: dev/finrisk/docs/corpus_manifest.json
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: dev/finrisk/docs/Phase3C.1.md
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: dev/finrisk/var/candidate/isolated-index/chunks.json
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: var/browser-check-runs/run-20261106-221147/browser_check.json
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: var/submission-v03/reproduce-weak-comparisons.txt
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: var/submission-v03/reproduce-weak-comparisons-v2.txt
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: var/submission-v03/pytest-collect-raw.txt
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: var/submission-v03/pytest-affected-raw.txt
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: var/submission-v03/pytest-affected-verbose.txt
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: var/submission-v03/browser-run-v03.log
+  [疑似] 01-RunnableAgent\run-evidence\SNAPSHOT-MANIFEST.md: var/submission-v03/index-rollback.txt
+  [疑似] 04-Documentation\feature-implementation\feature-implementation-v1.md: src/finrisk/web/server.py
+  [疑似] 04-Documentation\feature-implementation\feature-implementation-v1.md: run-evidence/retrieval-run.json
+  [疑似] 04-Documentation\feature-implementation\feature-implementation-v1.md: src/finrisk/cli.py
+  [疑似] 04-Documentation\feature-implementation\README.md: docs/Invariants.md
+  [疑似] 04-Documentation\feature-implementation\README.md: run-evidence/retrieval-run.json
+  [疑似] 04-Documentation\feature-implementation\README.md: src/finrisk/web/server.py
+  [疑似] 04-Documentation\technical-solution\technical-solution-v1.md: docs/corpus_manifest.json
+  [疑似] 04-Documentation\technical-solution\technical-solution-v1.md: run-evidence/retrieval-run.json
+  [疑似] 04-Documentation\technical-solution\technical-solution-v1.md: src/finrisk/web/server.py
+  [疑似] 04-Documentation\test-results\README.md: docs/TestPlan.md
+  [疑似] 04-Documentation\test-results\test-results-v1.md: docs/TestPlan.md
+  [疑似] 05-Iteration\PATH-MAP.md: dev/finrisk/var/submission-v03/check_refs.py
+  [疑似] 05-Iteration\PATH-MAP.md: dev/finrisk/README.md
+  [疑似] 05-Iteration\PATH-MAP.md: .docx/.pdf
+  [疑似] 05-Iteration\PATH-MAP.md: dev/finrisk/var/.../chunks.json
+  [疑似] 05-Iteration\PATH-MAP.md: .../retrieval-run.json
+  [疑似] 05-Iteration\PATH-MAP.md: dev/finrisk/var/submission-v03/check_refs_v2.py
+  [疑似] 05-Iteration\TEST-COUNT-AUDIT.md: dev/finrisk/var/submission-v03/pytest-collect-raw.txt
+  [疑似] 05-Iteration\TEST-COUNT-AUDIT.md: docs/TestPlan.md
+  [疑似] 05-Iteration\TEST-COUNT-AUDIT.md: docs/Phase3A.md
+  [疑似] 05-Iteration\TEST-COUNT-AUDIT.md: docs/Phase3B1.md
+  [疑似] 05-Iteration\TEST-COUNT-AUDIT.md: docs/Phase3C.1.md
+  [疑似] 05-Iteration\TEST-COUNT-AUDIT.md: var/submission-v03/browser-run-v03.log
+  [疑似] 05-Iteration\TEST-COUNT-AUDIT.md: var/submission-v03/pytest-affected-raw.txt
+  [疑似] 05-Iteration\TEST-COUNT-AUDIT.md: tests/unit/test_evidence_comparison.py
+  [疑似] 05-Iteration\V0.3-CALIBRATION-REPORT.md: static/index.html
+  [疑似] 05-Iteration\V0.3-CALIBRATION-REPORT.md: tests/unit/test_evidence_comparison.py
+  [疑似] 05-Iteration\V0.3-CALIBRATION-REPORT.md: tests/integration/test_devcorpus.py
+
+=== 说明 ===
+check_refs.py 的验证域 = 反引号中以 ./ 或 ../ 开头的相对链接；
+上述命中项绝大多数为分数、代码标识符、命令片段、目录名与溯源文字，
+不是 Markdown 可点开链接，故不计入断链统计。

@@ -1,0 +1,16 @@
+=== 命令 ===
+.venv/Scripts/python.exe -m pytest --collect-only -q tests/integration/test_devcorpus.py tests/integration/test_corpus_contract.py tests/unit/test_executor_nfail.py
+=== 解释器 ===
+Python 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+=== pytest 版本 ===
+pytest 9.2.0
+=== 源码指纹 (sha256) ===
+3cd939669a395cb9edf413b46f79d2c5e58cdb606f963bf500c271e43429d293 *tests/integration/test_devcorpus.py
+a17d740033a210cedd903c143985962c7be5f6d46edf47bae3cb50dc14633305 *tests/integration/test_corpus_contract.py
+a6ef9a22903a9393f051ecd2734a00b09aedb59934eab71b72f00efde9947fe3 *tests/unit/test_executor_nfail.py
+=== collect-only 原始输出 ===
+tests/integration/test_corpus_contract.py: 25
+tests/integration/test_devcorpus.py: 31
+tests/unit/test_executor_nfail.py: 7
+
+=== EXIT=0 ===

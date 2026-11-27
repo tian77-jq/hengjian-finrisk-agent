@@ -1,0 +1,11 @@
+=== 修复前弱比较复现 v2（2026-11-06）===
+解释器: 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+
+[1] 原文追溯旧逻辑（probe = norm(snippet)[:40]）
+   真实完整片段: old_probe_found=True  full_snippet_in_page=True
+   前40字符相同但后文被修改: old_probe_found=True  full_snippet_in_page=False  <-- 旧逻辑假通过
+   空片段: old_probe_found=True  full_snippet_in_page=False  <-- 旧逻辑假通过
+
+[2] 浏览器 N3 旧逻辑（digest8 in content + len(full_digest)>=16）
+   真实完整摘要: old_N3_ok=True  digest_full_equal=True
+   前缀相同后半段不同: old_N3_ok=True  digest_full_equal=False  <-- 旧逻辑假通过

@@ -1,0 +1,16 @@
+=== 命令 ===
+.venv/Scripts/python.exe -m pytest -q tests/unit/test_evidence_comparison.py tests/unit/test_executor_nfail.py tests/integration/test_devcorpus.py::test_real_retrieval_traces_back_to_original_pdf
+=== 解释器 ===
+Python 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+=== 源码指纹 (sha256) ===
+4c81d856affa79cdfa923848b4e7886480ff8af047dc7b70595d1984a5f6f201 *src/finrisk/devretrieval.py
+a4887627deab1c9c34197b55c90bc4dc83611b87e4e8a0942821d7e7c084bf81 *src/finrisk/exportcheck.py
+e8ede8e86896324bfffd614660695d4f51d636122e26087dcc6ed0ec8edbeada *tools/phase3a_browser_check.py
+0af1a4ffbeebebaa40b2714aa3a88ebf4fbd3a8b87d469a257836f943e5920b0 *tests/unit/test_evidence_comparison.py
+91f6e143fe6c1736a3e0771f52a38c7bcad68e2c123254353239b990519571bf *tests/integration/test_devcorpus.py
+=== 新增比较器 collect-only ===
+tests/unit/test_evidence_comparison.py: 15
+
+=== 受影响测试原始输出 ===
+.......................                                                  [100%]
+=== EXIT=0 ===

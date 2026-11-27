@@ -1,0 +1,26 @@
+{
+  "repo": "hengjian-finrisk-agent",
+  "packaged_at": "2026-11-27T13:49:23+08:00",
+  "sources": [
+    {
+      "src": "D:/Financial Agent/Submission/01-RunnableAgent",
+      "as": "agent",
+      "files": 25,
+      "mb": 0.97
+    },
+    {
+      "src": "D:/Financial Agent/Submission/04-Documentation",
+      "as": "docs",
+      "files": 23,
+      "mb": 0.11
+    }
+  ],
+  "files": 48,
+  "mb": 1.07,
+  "note": "衡鉴：财报风险线索 Agent",
+  "secret_scan": {
+    "high": 0,
+    "low": 0
+  },
+  "policy": "白名单复制；排除 .env/密钥/DB/权重/媒体；复制后做敏感扫描，高危命中即中止。"
+}

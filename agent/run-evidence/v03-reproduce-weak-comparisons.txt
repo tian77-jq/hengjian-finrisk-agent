@@ -1,0 +1,15 @@
+=== 修复前弱比较复现（2026-11-06）===
+解释器: 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+
+[1] 原文追溯旧逻辑（前40字符）
+   真实片段: old_probe_found=True
+      完整比较应为 full_snippet_in_page=True
+   前40相同但后文被修改: old_probe_found=False
+      完整比较应为 full_snippet_in_page=False
+   空片段: old_probe_found=True  完整比较应为 False
+
+[2] 浏览器 N3 旧逻辑（digest8 前缀 + 长度）
+   真实完整摘要: old_N3_ok=True
+      完整相等应为 digest_full_equal=True
+   前缀相同后半段不同: old_N3_ok=True  <- 伪造摘要假通过
+      完整相等应为 digest_full_equal=False

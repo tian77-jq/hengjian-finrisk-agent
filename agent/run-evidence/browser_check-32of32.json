@@ -1,0 +1,169 @@
+{
+  "base": "http://127.0.0.1:57274",
+  "db": "var\\browser-check\\workbench.db",
+  "run_dir": "D:\\Financial Agent\\dev\\finrisk\\var\\browser-check-runs\\run-20261106-221147",
+  "passed": 32,
+  "total": 32,
+  "results": [
+    {
+      "check": "A1 页面可打开（无任务时给出导入入口）",
+      "ok": true,
+      "detail": "没有打开的任务"
+    },
+    {
+      "check": "A2 导入后显示真实任务与文档身份",
+      "ok": true,
+      "detail": "LST-SSE:601328 q3 核验任务 / TSK-e4dc3d67d88e9247 · v0"
+    },
+    {
+      "check": "A3 任务区展示公司、报告期、task_id、版本、文档哈希",
+      "ok": true,
+      "detail": "元信息齐全"
+    },
+    {
+      "check": "A4 事实表列出抽取结果",
+      "ok": true,
+      "detail": "11 条事实"
+    },
+    {
+      "check": "B 查看事实/结论不改版本与复核计数",
+      "ok": true,
+      "detail": "切换标签、打开详情后元信息未变"
+    },
+    {
+      "check": "B2 事实详情给出原文片段、页/行/列定位与修订历史",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "C 确认事实后可回读状态（演练库落规则确认，不是人工确认）",
+      "ok": true,
+      "detail": "basic_eps / r1 · disclosure / \tduration_ytd / 2026-01-01~2026-09-30 / \t0.79\tCNY_"
+    },
+    {
+      "check": "D1 修改事实后追加修订并保留原文（绑定对象 ID：目标行显示改后值）",
+      "ok": true,
+      "detail": "target=FCT-baeb66fad887567b"
+    },
+    {
+      "check": "D2 改写值与原文不一致时给出标记与失效统计",
+      "ok": true,
+      "detail": "已提交人工修改 失效计算 3 个，失效复核 0 条"
+    },
+    {
+      "check": "E 改净利润只作用于相关指标，营业收入结论仍在",
+      "ok": true,
+      "detail": "两条结论都在表中"
+    },
+    {
+      "check": "F 重算后新结论回到待复核，不复用旧接受",
+      "ok": true,
+      "detail": "2 条待复核"
+    },
+    {
+      "check": "G 重新复核后才获得发布资格（纳入数上升）",
+      "ok": true,
+      "detail": "纳入 0 → 1"
+    },
+    {
+      "check": "G2 结论详情展示依据摘要，复核请求带的就是它",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "H 接受后驳回：最新决定控制导出",
+      "ok": true,
+      "detail": "纳入回到 0"
+    },
+    {
+      "check": "N0 导出前有可纳入的结论",
+      "ok": true,
+      "detail": "纳入 1 条，UI 摘要前缀 74df9bc6e8cfc982"
+    },
+    {
+      "check": "N0b 本次预览真实响应含完整摘要（非 UI 前缀）并与 UI 前缀一致",
+      "ok": true,
+      "detail": "api_len=64 ui_len=16 api[:16]=74df9bc6e8cfc982"
+    },
+    {
+      "check": "N-id 导出后受控产物表按身份（task+摘要）定位到本次快照行（不依赖 mtime）",
+      "ok": true,
+      "detail": "匹配行=1 ids=['SNP-f6b673618987156e'] before=0 new_id=True"
+    },
+    {
+      "check": "N1 按页面受控产物引用读到本次快照的文件（诱饵 mtime 更新也不改对象）",
+      "ok": true,
+      "detail": "row=var\\browser-check\\reports\\formal-TSK-e4dc3d67d88e9247-v1-74df9bc6-drill.md / 最新mtime=decoy-other-task.md"
+    },
+    {
+      "check": "N2 演练产物显式标注，不冒充正式报告",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "N3 报告身份与本次快照精确一致（完整摘要/任务/快照/版本逐项相等）",
+      "ok": true,
+      "detail": "task_id='TSK-e4dc3d67d88e9247' snap=SNP-f6b673618987156e v=1 完整摘要长度 exp=64 obs=64 checks={\"digest_full_equal\": true, \"expected_digest_complete\": true, \"observed_digest_complete\": true, \"report_text_shows_prefix\": true, \"snapshot_id_equal\": true, \"task_id_equal\": true, \"ui_prefix_matches_full\": true, \"version_equal\": true}"
+    },
+    {
+      "check": "N3-neg 前缀相同后半段不同的受控反例必须失败（完整摘要比较生效）",
+      "ok": true,
+      "detail": "forged[:16]=74df9bc6e8cfc982 digest_full_equal=False"
+    },
+    {
+      "check": "N3b 报告含复核来源与原文引用（内容核对）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "N-fail-1 过期预览绑定导出被拒（状态码必须 409）",
+      "ok": true,
+      "detail": "status=409"
+    },
+    {
+      "check": "N-fail-2 被拒不产生新快照（快照集合不变，身份由集合差绑定）",
+      "ok": true,
+      "detail": "before=1 after=1"
+    },
+    {
+      "check": "N-fail-3 旧产物字节不被改变（不误判成功）",
+      "ok": true,
+      "detail": "unchanged=True"
+    },
+    {
+      "check": "N-fail-4 拒绝报文含预览/摘要关键字（可据以定位身份）",
+      "ok": true,
+      "detail": "msg=快照 preview 提交失败：预览时为任务版本 999，现在是 1；请刷新预览后重新确认"
+    },
+    {
+      "check": "N-fail 综合：409 且 无新快照 且 字节不变 且 报文关键字",
+      "ok": true,
+      "detail": "status=409 new=0 unchanged=True identity=None"
+    },
+    {
+      "check": "Q1 页面如实展示模型未接入",
+      "ok": true,
+      "detail": "演练工作区（drill） 模型：未接入（none） RAG：未启用 数据库 var\\browser-check\\workbench.db"
+    },
+    {
+      "check": "Q2 页面操作不产生任何外部网络请求",
+      "ok": true,
+      "detail": "58 个请求，全部同源"
+    },
+    {
+      "check": "R 投研/理财入口标为尚不可用，没有按钮可产出假结果",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "S 说明页如实列出已做/未做",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "L 重新打开页面后任务、复核与产物仍可读",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

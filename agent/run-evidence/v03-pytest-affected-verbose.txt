@@ -1,0 +1,19 @@
+=== 命令 ===
+.venv/Scripts/python.exe -m pytest -v tests/unit/test_evidence_comparison.py tests/unit/test_executor_nfail.py tests/integration/test_devcorpus.py::test_real_retrieval_traces_back_to_original_pdf
+=== 解释器 / pytest ===
+Python 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+pytest 9.2.0
+=== 逐例原始输出 ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Financial Agent\dev\finrisk
+configfile: pyproject.toml
+plugins: hypothesis-6.170.14
+collected 23 items
+
+tests\unit\test_evidence_comparison.py ...............                   [ 65%]
+tests\unit\test_executor_nfail.py .......                                [ 95%]
+tests\integration\test_devcorpus.py .                                    [100%]
+
+============================= 23 passed in 10.20s =============================
+=== EXIT=0 ===

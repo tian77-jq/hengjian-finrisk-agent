@@ -1,0 +1,45 @@
+{
+  "corpus_id": "finrisk-public-dev",
+  "version": "0.1.0",
+  "purpose": "public_dev",
+  "note": "公开开发语料 v0：目标报告 + 期间对照（2026H1 半年报 / 2025Q3 同比基数）。主体区分对照（他行同期季报）未取得——巨潮与上交所接口对工行/中行 2026Q3 查询返回 0 条，如实保留缺口，不以凑数量补材料。",
+  "mapping_note": "Phase 3C.1 §一：显式登记 source_file（doc_key.pdf 形式）作为构建器与客户端共享的映射契约；之前构建器自行补出 doc_key.pdf 而客户端只认显式声明，导致检索结果无法回到清单。本次仅补全映射声明，未改语料内容/切分/身份，corpus_id/version 不变。",
+  "documents": [
+    {
+      "doc_key": "ann-1225650048",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225650048.PDF",
+      "sha256": "442abf9f2b92f22a66b645ee40661b6f356dfe5ec82ff227f7f4177ae29c0d1f",
+      "role": "target_report",
+      "title": "交通银行2026年第三季度报告",
+      "subject": "交通银行",
+      "period": "2026Q3",
+      "announcement_id": "1225650048",
+      "disclosure_date": "2026-10-31",
+      "source_file": "ann-1225650048.pdf"
+    },
+    {
+      "doc_key": "ann-1225530238",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225530238.PDF",
+      "sha256": "480ad7717978eaeb61eb7477bce2d5042c966e65a5314a2c57a8ac0ce819cde5",
+      "role": "comparison",
+      "title": "交通银行2026年半年度报告",
+      "subject": "交通银行",
+      "period": "2026H1",
+      "announcement_id": "1225530238",
+      "disclosure_date": "2026-08-29",
+      "source_file": "ann-1225530238.pdf"
+    },
+    {
+      "doc_key": "ann-1224777315",
+      "url": "https://static.cninfo.com.cn/finalpage/2025-10-31/1224777315.PDF",
+      "sha256": "4aeaa726e4fd24f041b61f1eed7d303d3eb144c1f53a51d8437164802b0aec95",
+      "role": "comparison",
+      "title": "交通银行2025年第三季度报告",
+      "subject": "交通银行",
+      "period": "2025Q3",
+      "announcement_id": "1224777315",
+      "disclosure_date": "2025-10-31",
+      "source_file": "ann-1224777315.pdf"
+    }
+  ]
+}
