@@ -21,8 +21,9 @@ from pathlib import Path
 import pytest
 
 from finrisk.corpus import (CorpusDocument, CorpusHit, CorpusManifest,
-                            KnowledgeGatewayClient, record_search_query,
-                            load_manifest, validate_search_result)
+                            HitValidation, KnowledgeGatewayClient,
+                            record_search_query, load_manifest,
+                            validate_search_result)
 from finrisk.errors import InvalidInput
 from finrisk.service import Workspace
 from finrisk.sources import SourceCache, SourceRecord

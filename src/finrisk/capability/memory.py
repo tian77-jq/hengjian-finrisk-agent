@@ -275,9 +275,12 @@ class MemoryStore:
 
     # ---------------------------------------------------------------- 读
     def _corpus_stats(self, task_id: str | None) -> tuple[int, float]:
+        # 括号不能省：`expires_at IS NULL OR expires_at > ? AND (...)` 里 AND 先结合，
+        # 会把**其他任务**未设过期的条目算进 n_docs/avgdl，idf 与长度归一化随之失真，
+        # 而 `_score`/`_scope_rows` 的候选集是带括号的——两侧口径必须完全一致（B1/HJ-01）。
         rows = self._conn.execute(
             "SELECT item_id, text FROM memory_item"
-            " WHERE expires_at IS NULL OR expires_at > ?"
+            " WHERE (expires_at IS NULL OR expires_at > ?)"
             "   AND (scope='global' OR task_id = ?)",
             (_now(), task_id)).fetchall()
         if not rows:

@@ -5,26 +5,25 @@ venv/
 node_modules/
 .env
 .env.*
+!.env.example
 *.db
 *.sqlite3
 runs/
 out/
 dist/
 build/
+
+# 运行产物：工作区库、报告、截图、候选仓库
+var/
+
+# 密钥与凭据
+*.key
+*.pem
+.token
+credentials*.json
+
 *.log
 .DS_Store
 Thumbs.db
-
-# 运行时数据（体积大 / 内部证据）
-var/
-badcases/
-external_changes/
-
-# 测试与缓存
-*.egg-info/
+_tmp_pytest/
 .pytest_cache/
-.hypothesis/
-.mypy_cache/
-.ruff_cache/
-tmp/
-*.tmp

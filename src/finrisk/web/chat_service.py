@@ -1142,10 +1142,20 @@ class ChatService:
             raise InvalidInput("未读到文本，请提供有文本层的PDF或粘贴内容")
         if len(text) > 40000:
             coverage += "；正文仅取前40000字符"
+        # 写入顺序（HJ-02）：聊天库先 INSERT 基础行 → 再写主库 → 最后 INSERT 依赖主库返回值的
+        # evidence 行 + UPDATE conversation.task_id，三步都在同一个聊天库事务里。
+        # 主库没有删除任务的接口（事实不可变），所以不能"主库先写、聊天库后写"：
+        # 那样聊天库一失败就留下无附件记录的孤儿任务。现在聊天库 INSERT 抛错时主库
+        # 根本还没动；主库抛错时聊天库事务整体回滚。
         with self._own_conversation_turn(cid, "请等待本次回答结束后再添加资料"), self._lock, self.connect() as db:
             self._conversation(db, cid)
             self._recover_interrupted(db, cid)
             aid = "ATT-" + uuid.uuid4().hex
+            db.execute("INSERT INTO attachment VALUES(?,?,?,?,?,?)", (aid, cid, name, sha, text[:40000], coverage))
+            if ocr is not None:
+                db.execute("INSERT INTO attachment_ocr VALUES(?,?)", (aid, _json(ocr)))
+            if suffix == ".pdf":
+                db.execute("INSERT INTO attachment_pdf VALUES(?,?)", (aid, data))
             if identity and report and report.ok_fields:
                 from .document_evidence import persist_for_chat
                 ws = self.app.workspace()
@@ -1158,11 +1168,6 @@ class ChatService:
                 structured["risk_gaps"] = risk_gaps
                 structured["facts"] = {item.code: {"id": item.fact_id, "evidence": item.evidence_id}
                                        for item in result.persisted.facts if item.revision is not None}
-            db.execute("INSERT INTO attachment VALUES(?,?,?,?,?,?)", (aid, cid, name, sha, text[:40000], coverage))
-            if ocr is not None:
-                db.execute("INSERT INTO attachment_ocr VALUES(?,?)", (aid, _json(ocr)))
-            if suffix == ".pdf":
-                db.execute("INSERT INTO attachment_pdf VALUES(?,?)", (aid, data))
             if structured is not None:
                 db.execute("INSERT INTO attachment_evidence VALUES(?,?)", (aid, _json(structured)))
             if structured and structured.get("task_id"):

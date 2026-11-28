@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import hashlib
 import os
+import sys
 from dataclasses import dataclass
 from enum import IntEnum
 from pathlib import Path
 
+from ..atomicfiles import replace_with_retry
 from ..domain import utcnow
 from ..errors import FileMissing, HashMismatch, InjectedCrash
 from ..ids import _h
@@ -76,6 +78,19 @@ class FileStore:
     # -- 阶段 2–5：校验 → 预备 → 发布 → 登记 -------------------------------
     def commit(self, staged: StagedFile, *, kind: str, task_id: str | None,
                crash_after: Step | None = None) -> dict:
+        # 暂存文件是本次 commit 的私有副本：正常返回或真实异常离开这里时，staging 里
+        # 都不该再留下 `{file_id}.part`。InjectedCrash 例外——它模拟的是进程被杀，
+        # 真实崩溃不会执行 finally，保留 .part 才能让 recover() 演练孤儿隔离。
+        try:
+            return self._commit(staged, kind=kind, task_id=task_id, crash_after=crash_after)
+        except InjectedCrash:
+            raise
+        finally:
+            if not isinstance(sys.exc_info()[1], InjectedCrash):
+                staged.temp_path.unlink(missing_ok=True)
+
+    def _commit(self, staged: StagedFile, *, kind: str, task_id: str | None,
+                crash_after: Step | None = None) -> dict:
         if not staged.temp_path.exists():
             raise FileMissing(f"暂存文件不存在：{staged.temp_path}")
         actual = _sha256_file(staged.temp_path)
@@ -107,7 +122,9 @@ class FileStore:
                 raise HashMismatch(f"目标对象哈希不符：{dest}")
             staged.temp_path.unlink(missing_ok=True)  # 内容相同，丢弃暂存副本
         else:
-            os.replace(staged.temp_path, dest)
+            # Windows 上目标偶发被 AV/索引器短暂占用（WinError 5）；短暂占用重试，
+            # 真锁死才抛出，避免把完好的暂存文件误标 failed。
+            replace_with_retry(str(staged.temp_path), dest)
 
         if crash_after is Step.AFTER_PUBLISH:
             raise InjectedCrash("模拟中断：发布之后")

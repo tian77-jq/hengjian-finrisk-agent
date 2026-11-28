@@ -1,0 +1,282 @@
+{
+  "contract": "badcase-v1",
+  "note": "每条都挂真实入口的 pytest 文件；status=fixed/guarded 但 regression 为空会被 badcases.BadCase 拒绝加载。'guarded' 表示除回归外还有有效变异反证。",
+  "cases": [
+    {
+      "id": "BC-001",
+      "title": "HTTP 451 被当成模型判断错误",
+      "layer": "region",
+      "symptom": "Jev 返回 451 时，页面把结果说成模型判断失败，用户以为是模型能力问题",
+      "root_cause": "上游地域封锁（RFC 7725）与模型判断错误共用同一条错误通道，triage 未按 http_status 区分来源",
+      "status": "guarded",
+      "fix": "providers.py 对 451 专项分类；triage 仅在 http_status==451 && source==provider 给 reason_code=upstream_region_unavailable",
+      "guard": "app.js 同时校验 reason_code 与真实 http_status===451，缺一不显示地域文案",
+      "regression": [
+        "tests/integration/test_jev_region_diagnostic_product_entry.py",
+        "tests/integration/test_assistant_region_text.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-043-validation-failure-rootcause-jev-451-and-binding-diagnostics-v1.md"
+      ],
+      "note": "451 诊断 ≠ Jev 已可判断；真实合规出口仍未闭合"
+    },
+    {
+      "id": "BC-002",
+      "title": "numeric=partial 但页面说不出哪条缺绑定",
+      "layer": "numeric",
+      "symptom": "整体被判 partial，用户只能看到「有部分没通过」，无法定位到具体表达式",
+      "root_cause": "缺少逐条归因；history 里只有汇总结论，没有逐表达式绑定状态",
+      "status": "guarded",
+      "fix": "新增 binding_diagnostics.py（binding-diagnostics-v1）接入 explanation_view()，只读、逐条、两层归因",
+      "guard": "只读诊断不改 partial 裁决，也不等于 D1 已解决",
+      "regression": [
+        "tests/integration/test_binding_diagnostics_product_entry.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-043-validation-failure-rootcause-jev-451-and-binding-diagnostics-v1.md"
+      ],
+      "note": "真实草稿 item_count=4 / missing_binding=EXP-2,EXP-3,EXP-4 / non_numeric_span=EXP-1"
+    },
+    {
+      "id": "BC-003",
+      "title": "状态栏显示 [object Object]",
+      "layer": "ui",
+      "symptom": "投研页提交后状态栏出现 [object Object]，用户不知道发生了什么",
+      "root_cause": "展示层把结构化对象直接拼进模板字符串，运行时才发现类型不对",
+      "status": "fixed",
+      "fix": "research.js::run() 对状态做类型规整；离线 VM 常驻回归",
+      "guard": "",
+      "regression": [
+        "tests/integration/test_research_status_text.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-041-headless-real-browser-acceptance-and-status-text-fix-v1.md"
+      ],
+      "note": "真机 E2E 发现，非单元测试能覆盖"
+    },
+    {
+      "id": "BC-004",
+      "title": "导出路径未接清单门禁",
+      "layer": "deploy",
+      "symptom": "源码与清单漂移后仍能导出正式件，产物无法追溯到对应版本",
+      "root_cause": "_manifest_gate() 只做了函数，没有接进 export_report / commit_snapshot 两条落盘路径",
+      "status": "guarded",
+      "fix": "两条落盘路径都先过 _manifest_gate()，漂移/缺失/伪造安全标志一律拒绝且不留产物",
+      "guard": "EVAL-044 改动源码后，/api/export 真实返回 409 —— 门禁确实在拦，不是写了没接线",
+      "regression": [
+        "tests/integration/test_export_manifest_gate.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-042-p2p4-numeric-attribution-and-export-manifest-gate-v1.md"
+      ],
+      "note": "本地导出门禁 ≠ CI/打包自动阻断漂移"
+    },
+    {
+      "id": "BC-005",
+      "title": "32 位内部 fact_id 当可见文本",
+      "layer": "ui",
+      "symptom": "助手手选清单里显示完整哈希，人读不了，也挤坏表格",
+      "root_cause": "模板直接用原始 id 文本，只把完整值放 data-fact-id 的意识缺失",
+      "status": "guarded",
+      "fix": "factRefChip() 截断为前 8 位 + 省略号，完整值保留在 data-fact-id 与 title，提交值不变",
+      "guard": "测试断言旧写法 `+ esc(id) + '</span>'` 必须消失且 data-fact-id 仍在",
+      "regression": [
+        "tests/integration/test_web_product_surface.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-044-product-surface-branding-and-engineering-readiness-v1.md"
+      ],
+      "note": "只动展示层，不改任何业务裁决"
+    },
+    {
+      "id": "BC-006",
+      "title": "健康探针早于建库，把正常实例报成故障",
+      "layer": "deploy",
+      "symptom": "服务已监听但 /healthz 报 db_present=False 并 503，编排器会重启一个其实正常的实例",
+      "root_cause": "库在首次 workspace() 才创建，/healthz 却假定依赖已就绪——健康检查自己制造故障",
+      "status": "guarded",
+      "fix": "Workbench.ensure_ready() 幂等预热，serve() 在监听前调用",
+      "guard": "另有一例断言未预热时必须报 fail，防止检查退化成永久返回 ok",
+      "regression": [
+        "tests/integration/test_capability_layer.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-045-agent-capability-deployment-and-badcase-loop-v1.md"
+      ],
+      "note": "本机实测：修复前 healthz=503，修复后 200"
+    },
+    {
+      "id": "BC-007",
+      "title": "回环请求被环境代理劫持成 502",
+      "layer": "tooling",
+      "symptom": "本机 127.0.0.1 探针返回 502 Bad Gateway，看起来像服务挂了",
+      "root_cause": "urllib 默认读取 HTTP_PROXY，把回环请求也发给代理",
+      "status": "guarded",
+      "fix": "latency.probe_http 显式 ProxyHandler({})；Dockerfile 与 compose 的 HEALTHCHECK 同款处理",
+      "guard": "回执里带 proxy_bypassed=True，便于区分「延迟高」与「走了代理」",
+      "regression": [
+        "tests/integration/test_capability_layer.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-045-agent-capability-deployment-and-badcase-loop-v1.md"
+      ],
+      "note": "本机实测：修复前 HTTP 502，修复后 0 错误 / 25 次"
+    },
+    {
+      "id": "BC-008",
+      "title": "跨进程首建库竞态导致只读句柄",
+      "layer": "deploy",
+      "symptom": "4 进程同时首次创建同一 SQLite 文件时，3 个进程拿到只读句柄，CREATE TABLE 失败",
+      "root_cause": "进程内锁挡不住跨进程；问题发生在文件创建瞬间，BEGIN IMMEDIATE 无效",
+      "status": "fixed",
+      "fix": "O_CREAT|O_EXCL 保证只有一个创建者，其余等待后打开已存在文件",
+      "guard": "",
+      "regression": [
+        "tests/integration/test_websearch_cross_process.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-040-cross-process-gate-product-tests-and-development-canon-mapping-v1.md"
+      ],
+      "note": "走真实业务入口 WebSearchService.execute，不是单测 helper"
+    },
+    {
+      "id": "BC-009",
+      "title": "记忆检索有词法门槛但无主体一致性校验：召回≠相关",
+      "layer": "semantic",
+      "symptom": "在交行任务上下文问「招商银行营业收入」，返回交行营收且得分 1.15，结果无任何主体不符标记",
+      "root_cause": "lexical-memory-v1 只按 bigram+BM25 打分，共享「银行/营业收入」即高分；未做实体一致性校验，也未提供 subject_mismatch 字段",
+      "status": "guarded",
+      "fix": "",
+      "guard": "记忆结果只作候选，不进入断言与正式导出；引用仍需重新取证据",
+      "regression": [
+        "tests/unit/test_capability_units.py::test_memory_recall_lacks_subject_consistency"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-046-agent-capability-measurement-v1.md"
+      ],
+      "note": "实测 9 条查询 recall@3=8/9、跨任务泄漏 0；Q10 暴露本体不符。本轮只登记不修，避免用词表硬编码过拟合"
+    },
+    {
+      "id": "BC-010",
+      "title": "报告期被硬编码成 2026 年三季度",
+      "layer": "structure",
+      "symptom": "同一发行人的 2026 半年报只抽到 1 个字段（资产总额），2025 三季报抽到 0 个字段；三份真实财报完整抽取 1/3",
+      "root_cause": "cli._extract 直接写 start=date(2026,1,1)、end=date(2026,9,30)，任务期间不来自文档；半年报的 1-6 月列、2025 三季报的 2025 年列全部落在期间之外",
+      "status": "guarded",
+      "fix": "新增 extract/reportperiod.py：只扫前 3 页标题区的「YYYY年第X季度/半年度/年度报告」，唯一才返回；CLI 用推断结果抽取并写进产物 report_period（含 evidence 原文）",
+      "guard": "推断不出、或出现两个互相冲突的期间，一律中止并退出非 0，不回退默认年份；标题期间还必须被至少一个表格列期间佐证",
+      "regression": [
+        "tests/integration/test_eval047_extraction_coverage.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-047-report-period-inference-and-layout-coverage-v1.md"
+      ],
+      "note": "EVAL-046 把它误记为「版式/字段覆盖不足」，实际是期间错了；修后 C 由 0 字段变 10 字段"
+    },
+    {
+      "id": "BC-011",
+      "title": "任务期间与文档报告期不同步，字段抽到了却「缺少可用输入」",
+      "layer": "structure",
+      "symptom": "字段全部 ok 且落库 confirmed_rule，六个计算规格却全 blocked，报「缺少可用输入：assets_end_2026」这类与事实相反的原因",
+      "root_cause": "抽取按报告期做，但 ws.new_task() 用 service 默认 2026Q3 建任务，_period_of() 按任务期间查事实语义键，两边期间不一致就查不到",
+      "status": "guarded",
+      "fix": "CLI 建任务时传 period_start / period_end / report_type=period.kind；复用既有任务时校验期间",
+      "guard": "任务期间与文档期间不一致时报错退出，不静默复用旧任务",
+      "regression": [
+        "tests/integration/test_eval047_extraction_coverage.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-047-report-period-inference-and-layout-coverage-v1.md"
+      ],
+      "note": "同一根因的第二处：只修抽取不修任务，仍会全 blocked"
+    },
+    {
+      "id": "BC-012",
+      "title": "半年度「2026年1-6月」表头解析不出期间",
+      "layer": "structure",
+      "symptom": "半年报利润表四列期间全为 None，营业收入/净利润/现金流全部抽不到，只有序时点列侥幸命中",
+      "root_cause": "_RANGE_M 只认「X月至Y月」，不认连字符写法「1-6月」；半年报表头普遍用连字符",
+      "status": "guarded",
+      "fix": "新增 _RANGE_M_DASH 匹配「X-Y月」，并校验月份 1..12 且不倒置",
+      "guard": "月份倒置（9-3月）返回 None，不硬凑成一段",
+      "regression": [
+        "tests/unit/test_table_period_parsing.py",
+        "tests/integration/test_eval047_extraction_coverage.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-047-report-period-inference-and-layout-coverage-v1.md"
+      ],
+      "note": "与 BC-010 叠加才导致 B 只抽到 1 个字段"
+    },
+    {
+      "id": "BC-013",
+      "title": "跨行标签首行被脚注伪列挤出标签区",
+      "layer": "structure",
+      "symptom": "「净利润（归属于母公司股东）」被切成两行，首行「净利润（归属于母公司股」丢失，只剩「东）」，于是净利润/扣非净利润/每股收益全部抽不到",
+      "root_cause": "label_limit = min(所有列 x0) - 8；表内上标脚注「3」自成单成员窄列，x0 落在数据区左侧，把标签边界拉低到 197.4，而跨行标签首行 x1=214.7 越界被丢弃",
+      "status": "guarded",
+      "fix": "_attach_rows 只按「数字词 >= 2」的实列计算标签边界（数据行统计，天然排除脚注伪列）",
+      "guard": "所有列都只有 1 个数字词时退回原算法，不放大边界",
+      "regression": [
+        "tests/integration/test_eval047_extraction_coverage.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-047-report-period-inference-and-layout-coverage-v1.md"
+      ],
+      "note": "修后 C 的扣非净利润与净利润同时命中，SPEC-002A/2B 由 blocked 变 applied"
+    },
+    {
+      "id": "BC-014",
+      "title": "同比列期间绑到上期而不是本期",
+      "layer": "structure",
+      "symptom": "半年报主表「增减(%)」列的 period 继承成 2025H1，本期同比值被挂到上期，本轮靠另一张表的同名列兜住才没出错值",
+      "root_cause": "期间继承取「左边最近的非空期间列」；半年报表头把「增减(%)」排在 2025 年列之后，就继承了上期",
+      "status": "guarded",
+      "fix": "同比列改绑「左侧期末最新的 value 列」，期末并列时取最靠近的；单季与累计同期（都是 2026-09-30）时仍能区分",
+      "guard": "左侧没有任何带期间的 value 列时不继承，保持 None 并留给 comparison_basis_unresolved",
+      "regression": [
+        "tests/integration/test_eval047_extraction_coverage.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-047-report-period-inference-and-layout-coverage-v1.md"
+      ],
+      "note": "端到端取值不变，但列期间标注错——所以反证必须打在结构层"
+    },
+    {
+      "id": "BC-015",
+      "title": "跨表核对把分部表当成同口径披露，营业收入被判冲突",
+      "layer": "semantic",
+      "symptom": "半年报营业收入已正确抽到 142,343，却被降级为 ambiguous（gap：142,343@p9；142,343@p28；52,363@p212；608@p213），连带 SPEC-004/005 blocked",
+      "root_cause": "same_basis 只按 basis_text in (None, 本集团) 过滤；分部/分产品表标着「本集团」但同期间有多列 value，其分部收入被当成「另一种披露」参与比较",
+      "status": "guarded",
+      "fix": "只把「口径为非本行、且同期间 value 列 <= 1」的表纳入跨表比较；被排除的表在 detail 里计数说明",
+      "guard": "口径标注为本行/母公司的表仍排除；单处可比披露判为「不构成跨表核验」而非通过",
+      "regression": [
+        "tests/integration/test_eval047_extraction_coverage.py",
+        "tests/regression/test_phase2b_extract_rules.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-047-report-period-inference-and-layout-coverage-v1.md"
+      ],
+      "note": "收紧口径后仍需保留摘要表参与（其口径由页首一句承载），否则会退化成永不跨表"
+    },
+    {
+      "id": "BC-016",
+      "title": "「扣除非经常性损益后」与「扣除非经常性损益的」匹配不上同一锚点",
+      "layer": "structure",
+      "symptom": "半年报扣非净利润行明明存在（47,600），却报「未找到」，SPEC-002A/2B blocked",
+      "root_cause": "normalize_label 只去序号/空格，不做同义归一；证监会口径「损益后归属于母公司股东的净利润」与「损益的净利润」差一个「后」字，前缀匹配失败",
+      "status": "guarded",
+      "fix": "normalize_label 删除「损益后」中的「后」再比较",
+      "guard": "只归一「损益后」这一处固定搭配，不做通用虚词删除，避免把不同科目并成一个",
+      "regression": [
+        "tests/unit/test_table_period_parsing.py",
+        "tests/integration/test_eval047_extraction_coverage.py"
+      ],
+      "evidence": [
+        "Submission/06-Evaluations/EVAL-047-report-period-inference-and-layout-coverage-v1.md"
+      ],
+      "note": "修后 B 的扣非净利润 47,600 命中，六规格全部 applied"
+    }
+  ]
+}

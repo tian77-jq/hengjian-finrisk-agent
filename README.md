@@ -10,23 +10,9 @@
 ## 结构
 
 ```
-src/finrisk/   可运行 Agent（抽取、核对、引用装配、口径校验、接管恢复）
-tests/         单元 / 集成 / 端到端测试（160 个测试文件）
-tools/         诊断与运维脚本（triage、绑定诊断、凭据配置）
-docs/          设计说明与阶段性验收记录
+agent/   可运行 Agent（抽取、核对、引用装配）
+docs/    设计说明与验收记录
 ```
-
-## 快速开始
-
-```bash
-python -m pip install -e .
-python -m pytest -q          # 本地全量回归
-python -m finrisk --help     # 命令行入口
-```
-
-需要 Python 3.11+。依赖见 `pyproject.toml` 与 `requirements.lock`。
-容器方式：`docker compose up -d`（只读根文件系统、no-new-privileges、cap_drop ALL）。
-
 
 ## 两个关键决定
 
@@ -50,6 +36,40 @@ python -m finrisk --help     # 命令行入口
 | finrisk_memory_12_noexpand（对照组） | 12 | 91.7% | [0.6461, 0.9851] |
 
 12 例全过写 100% 会误导：区间下界只有 0.7575，样本量本身是信息。
+
+## 代码
+
+这里是完整工程目录，不是示例片段。
+
+```
+src/finrisk/     领域内核、存储、计算、门禁、PDF 解析、抽取、本地工作台
+tests/           2,109 个用例 / 155 个文件（unit · case · integration · property · regression · cli）
+tools/           只读探针、修复前复现脚本、最小 CDP 客户端、自检工具
+badcases/        错误登记表（症状 → 根因 → 责任层 → 回归用例）
+docs/            设计说明、阶段验收记录；工程全记录见 docs/ENGINEERING.md
+agent/           评测适配器与运行证据
+```
+
+- **374 个 Python 文件 / 89,544 行**
+- **运行时零第三方依赖**：仅 Python 3.13 标准库。PDF 对象解析、字体与 ToUnicode 映射、表格还原、Chrome DevTools 客户端全部自己写，没有用第三方 PDF 库
+- 测试依赖只有 `pytest` 与 `hypothesis`，不进产品
+
+`badcases/badcases.json` 值得单独看：每条错误登记"症状 / 根因 / 责任层 / 回归用例"，`status=fixed` 但回归为空的条目会被加载器直接拒绝。
+
+## 复现
+
+```bash
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+.venv/Scripts/python.exe tools/dev_path.py      # 把 src 写进 venv 的 .pth，等价 editable
+.venv/Scripts/python.exe -m finrisk.cli probe    # 打印版本 / 源码哈希 / 解释器
+.venv/Scripts/python.exe -m finrisk.cli smoke    # 事实→计算→主张→复核→导出门禁，13/13
+.venv/Scripts/python.exe -m pytest               # 全量回归（本机约 380 秒）
+```
+
+> 为什么不用 `pip install -e .`：本机 venv 是纯标准库环境，editable 安装要联网拉构建后端；`tools/dev_path.py` 只往 site-packages 写一行路径，效果等价、无网络依赖。
+
+> 部分 `tests/regression` 与 `tests/cli` 用例需要比赛提供的真实季报 PDF（只读、不复制）。该文件不在仓库内，缺失时相关用例会报错；其余用例不联网、不读比赛材料、不启动服务。
 
 ## 已知不足
 

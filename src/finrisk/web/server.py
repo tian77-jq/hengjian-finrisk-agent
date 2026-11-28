@@ -21,6 +21,7 @@ import mimetypes
 import os
 import secrets
 import threading
+import traceback
 import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -656,6 +657,7 @@ class Handler(BaseHTTPRequestHandler):
         except (InvalidInput, KeyError, ValueError) as exc:
             self._json(400, {"error": type(exc).__name__, "message": str(exc)})
         except Exception as exc:                        # noqa: BLE001 - 入口统一报错
+            self.log_message("%s", traceback.format_exc())
             self._json(500, {"error": type(exc).__name__, "message": str(exc)})
 
     def _healthz(self) -> None:
@@ -849,6 +851,7 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError as exc:
             self._json(400, {"error": type(exc).__name__, "message": str(exc)})
         except Exception as exc:                        # noqa: BLE001
+            self.log_message("%s", traceback.format_exc())
             self._json(500, {"error": type(exc).__name__, "message": str(exc)})
 
     # 每个写操作：开库 → 加锁 → 调同一份 actions → 返回结构化结果

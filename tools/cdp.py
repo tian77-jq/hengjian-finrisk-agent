@@ -11,6 +11,7 @@ import base64
 import hashlib
 import json
 import os
+import shutil
 import socket
 import struct
 import subprocess
@@ -45,22 +46,37 @@ class CDP:
 
     def __init__(self, browser: Path | None = None, *, width: int = 1600,
                  height: int = 1100, timeout: float = 30.0):
-        self.browser = browser or find_browser()
-        self.port = _free_port()
-        self.user_dir = Path(tempfile.mkdtemp(prefix="finrisk-cdp-"))
-        self.timeout = timeout
-        self.proc = subprocess.Popen(
-            [str(self.browser), "--headless=new", "--disable-gpu", "--no-first-run",
-             "--no-default-browser-check", "--disable-extensions",
-             "--disable-background-networking", "--no-proxy-server", "--hide-scrollbars",
-             f"--remote-debugging-port={self.port}",
-             f"--user-data-dir={self.user_dir}",
-             f"--window-size={width},{height}", "about:blank"],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # 先把所有会在 close() 里碰到的成员初始化为 None，再做任何可能抛错的事。
+        # 这样 __init__ 在任何一步失败、调用 close() 时都不会因为属性不存在再抛 AttributeError，
+        # 把真正的初始化错误顶掉（B2/HJ-06 打回 1）。
+        self.browser: Path | None = None
+        self.port: int | None = None
+        self.user_dir: Path | None = None
+        self.proc: subprocess.Popen | None = None
+        self.sock = None
         self.ws = None
         self._id = 0
-        self._wait_devtools()
-        self._open_ws()
+        self._rest = b""
+        self.timeout = timeout
+        try:
+            self.browser = browser or find_browser()
+            self.port = _free_port()
+            self.user_dir = Path(tempfile.mkdtemp(prefix="finrisk-cdp-"))
+            self.proc = subprocess.Popen(
+                [str(self.browser), "--headless=new", "--disable-gpu", "--no-first-run",
+                 "--no-default-browser-check", "--disable-extensions",
+                 "--disable-background-networking", "--no-proxy-server", "--hide-scrollbars",
+                 f"--remote-debugging-port={self.port}",
+                 f"--user-data-dir={self.user_dir}",
+                 f"--window-size={width},{height}", "about:blank"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            self._wait_devtools()
+            self._open_ws()
+        except BaseException:
+            # 初始化失败也要把已经拿到的东西（进程 / 临时目录）收干净，不留孤儿；
+            # close() 对每个成员都做了 None 守卫，这一步不会再抛 AttributeError。
+            self.close()
+            raise
 
     # -- 连接 --------------------------------------------------------------
     def _wait_devtools(self) -> None:
@@ -228,11 +244,21 @@ class CDP:
         return path
 
     def close(self) -> None:
-        try:
-            self.sock.close()
-        finally:
-            self.proc.terminate()
+        """释放本会话持有的全部资源。每个成员都可能还是 None（初始化中途失败），逐一守卫。"""
+        sock = self.sock
+        self.sock = None
+        if sock is not None:
+            sock.close()
+        proc = self.proc
+        self.proc = None
+        if proc is not None:
+            proc.terminate()
             try:
-                self.proc.wait(timeout=5)
+                proc.wait(timeout=5)
             except subprocess.TimeoutExpired:       # pragma: no cover
-                self.proc.kill()
+                proc.kill()
+        # 每次 CDP() 都新建一个几十 MB 的 user-data-dir；不删就是每次泄漏一个。
+        user_dir = self.user_dir
+        self.user_dir = None
+        if user_dir is not None:
+            shutil.rmtree(user_dir, ignore_errors=True)

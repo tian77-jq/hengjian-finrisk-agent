@@ -1,26 +1,55 @@
 {
   "repo": "hengjian-finrisk-agent",
-  "packaged_at": "2026-11-27T13:49:23+08:00",
+  "packaged_at": "2026-11-28T19:00:00+08:00",
   "sources": [
+    {
+      "src": "D:/Financial Agent/dev/finrisk",
+      "as": ".",
+      "files": 497,
+      "note": "代码切片：src/ tests/ tools/ docs/ badcases/ + pyproject.toml + smoke_*.py；排除 var/ 运行产物"
+    },
     {
       "src": "D:/Financial Agent/Submission/01-RunnableAgent",
       "as": "agent",
       "files": 25,
-      "mb": 0.97
+      "mb": 0.97,
+      "note": "评测适配器与运行证据（11-27 已发布，保留）"
     },
     {
       "src": "D:/Financial Agent/Submission/04-Documentation",
       "as": "docs",
       "files": 23,
-      "mb": 0.11
+      "mb": 0.11,
+      "note": "阶段文档（11-27 已发布，保留）"
     }
   ],
-  "files": 48,
-  "mb": 1.07,
-  "note": "衡鉴：财报风险线索 Agent",
+  "files": 800,
+  "mb": 9.02,
+  "code": {
+    "py_files": 374,
+    "py_lines": 89544,
+    "tests_collected": 2109,
+    "test_files": 155,
+    "runtime_deps": 0,
+    "test_deps": ["pytest", "hypothesis"]
+  },
+  "excluded": [
+    "var/ (21,255 文件 / 3.4 GB：运行产物、截图、DB、候选仓库)",
+    "__pycache__ / *.pyc",
+    "*.db / *.sqlite / *.sqlite3",
+    "*.log / *.pdf / *.xlsx",
+    ".venv / node_modules / .pytest_cache"
+  ],
   "secret_scan": {
     "high": 0,
-    "low": 0
+    "low": 0,
+    "patterns": ["sk-*", "ghp_*", "AKIA*", "api_key=/secret_key=/access_token=", "password="]
   },
-  "policy": "白名单复制；排除 .env/密钥/DB/权重/媒体；复制后做敏感扫描，高危命中即中止。"
+  "verify": {
+    "syntax_errors": 0,
+    "pytest_collect": "2109 tests collected in 6.35s",
+    "sample_run": "tests/unit/test_tolerance.py -> 7 passed"
+  },
+  "policy": "白名单复制；排除 .env/密钥/DB/权重/媒体；复制后做敏感扫描，高危命中即中止。",
+  "note": "衡鉴：财报风险线索 Agent。2026-11-28 补齐代码切片（此前仓库只有文档与证据，0 行源码）。"
 }

@@ -474,15 +474,17 @@ def test_credential_removed_reports_missing_not_fake_success(monkeypatch, ws):
 @pytest.mark.skipif(shutil.which("git") is None, reason="环境无 git")
 def test_gitignore_ignores_secret_paths_but_allows_example():
     def ignored(rel: str) -> bool:
-        return subprocess.run(["git", "-C", str(ROOT.parent), "check-ignore",
+        return subprocess.run(["git", "-C", str(ROOT), "check-ignore",
                                "-q", rel], capture_output=True).returncode == 0
 
-    assert ignored("dev/finrisk/var/x.key")
+    # 切片适配：原工程位于 monorepo 的 dev/finrisk/ 下，判据写成 dev/finrisk/var/x.key；
+    # 独立仓库里同一判据的等价形式是 var/x.key（.gitignore 的 var/ 规则匹配任意层级）。
+    assert ignored("var/x.key")
     assert ignored(".env.local")
     assert not ignored(".env.example")
     # 已跟踪文件里不得有秘密类文件
     tracked = subprocess.run(
-        ["git", "-C", str(ROOT.parent), "ls-files"], capture_output=True,
+        ["git", "-C", str(ROOT), "ls-files"], capture_output=True,
         text=True, encoding="utf-8").stdout.splitlines()
     bad = [p for p in tracked
            if p.endswith((".key", ".pem")) or Path(p).name.startswith("secrets.local")

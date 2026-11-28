@@ -1,4 +1,8 @@
-"""Local, task-bound MCP read tools. Start with python -m finrisk.mcp_stdio."""
+"""Local, task-bound MCP read tools. Start with python -m finrisk.mcp_stdio.
+
+内部 / 测试用途（任务绑定只读快照，契约由 tests/integration/test_eval_and_mcp.py 锁定）。
+门户与外部 Agent 的入口是 ``finrisk.mcp_server``，见 capability.json 的 ``entry`` 字段；勿接本文件。
+"""
 from __future__ import annotations
 
 import argparse

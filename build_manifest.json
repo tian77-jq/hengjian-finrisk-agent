@@ -1,20 +1,20 @@
 {
   "entry": "python -m finrisk.cli",
   "code_version": "0.4.1-phase3b1",
-  "source_hash": "c09911b303676d31abac3075ebc967a6eef540fa170e0a604361850792a011e5",
-  "docs_hash": "53d8acd860739b51893dae1c9e1ff68b0e6f2e360ac3a1ef6f28d2e7c7ad45cc",
+  "source_hash": "e143eb416539f05dd35ce5149de75aa01f180035eead6f064d58df34ae9d2463",
+  "docs_hash": "3c87ab6259ea0a5c7629684a8c7b3a3b03edbebf24605fc442f474ee373c2b37",
   "config_hash": "8c41f0489172efda3feed0ee92961670bf714ba8d749ca6b2c5dc1a54ccf4a13",
-  "build_hash": "c09911b303676d31abac3075ebc967a6eef540fa170e0a604361850792a011e5",
+  "build_hash": "e143eb416539f05dd35ce5149de75aa01f180035eead6f064d58df34ae9d2463",
   "build_hash_reason": "纯 Python 源码执行，无独立构建产物（build_hash 与 source_hash 相同）",
   "model_mode": "none",
   "model_runtime_mode": "off",
   "real_call_verified": false,
   "prompt_version": "n5-explain-v2",
   "schema_version": "n5-explain-schema-v1",
-  "python": "3.13.14",
-  "executable": "D:\\Financial Agent\\dev\\finrisk\\.venv\\Scripts\\python.exe",
+  "python": "3.12.9",
+  "executable": "C:\\Users\\32862\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
   "libs": {
-    "pytest": "9.2.0",
-    "hypothesis": "6.170.14"
+    "pytest": "9.1.1",
+    "hypothesis": "6.170.23"
   }
 }
